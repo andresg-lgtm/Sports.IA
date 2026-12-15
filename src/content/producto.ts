@@ -2,9 +2,9 @@
 // Puedes pedirle cambios con tus palabras: "cambia el título", "agrega un paso", "usa colores más alegres".
 
 export const producto = {
-  nombre: "Tu producto",
+  nombre: "Sports.AI",
   // Frase del proyecto: ¿Qué es? → ¿Para quién? → ¿Qué soluciona?
-  titulo: "Aquí va lo que hace tu producto, en una frase",
+  titulo: "Asistente virtual para deportistas: rutinas, recuperación, citas con tu EPS, calzado y nutrición en un chat",
   subtitulo:
     "Para quién es y qué problema le soluciona. En la Capa 1 Claude lo escribe con la información de tu ficha.",
   botonPrincipal: "Pruébalo",
@@ -20,7 +20,7 @@ export const producto = {
   ],
   // Colores de tu marca. La base es neutra a propósito: en la Capa 1 se cambian por los tuyos.
   colores: {
-    principal: "#111827",
-    secundario: "#6B7280",
+    principal: "#2F7BFF",
+    secundario: "#3FD0FF",
   },
 };

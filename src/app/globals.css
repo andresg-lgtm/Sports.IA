@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Base neutra a propósito: en la Capa 1 cada producto aplica su propia marca. */
+/* Marca de Sports.AI: negro y azul futurista. */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #6b7280;
-  --card: #f9fafb;
-  --border: #e5e7eb;
+  --background: #05070d;
+  --foreground: #e8eef9;
+  --muted: #a9b8d6;
+  --card: #0b1120;
+  --border: #23314f;
 }
 
 @theme inline {
@@ -15,11 +15,11 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-inter);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
 }

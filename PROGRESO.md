@@ -13,7 +13,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 
 ## Link publicado
 
-(Se completa en la Capa 1)
+https://sports-ia-next-067d.vercel.app (proyecto sports-ia en Vercel)
 
 ## Prompts
 
