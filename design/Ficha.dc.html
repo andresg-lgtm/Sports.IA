@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha de producto Sports.AI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+a{color:#3FD0FF}a:hover{color:#8FE4FF}
+.op{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:1px solid #23314F;border-radius:14px;background:#0E1424;font-size:16px;color:#D6E2F7;text-align:left}
+.op:hover{border-color:#2F7BFF}
+.op.on{border-color:#3FD0FF;background:#0F2140;color:#fff}
+.rd{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid #4A5878}
+.op.on .rd{border-color:#3FD0FF;background:radial-gradient(circle,#3FD0FF 0 4px,transparent 5px)}
+.lt{font-weight:700;color:#3FD0FF;width:18px;flex:none}
+.pd{width:28px;height:6px;border-radius:3px;background:#1E2A44}
+.pd.on{background:#3FD0FF}
+.fld{width:100%;border:1px solid #23314F;border-radius:14px;background:#0B1120;color:#E8EEF9;font-size:16px;padding:14px 16px}
+.fld:focus{outline:2px solid #3FD0FF;outline-offset:1px}
+.fld::placeholder{color:#6F80A3}
+.go{min-height:54px;border:0;border-radius:14px;background:#2F7BFF;color:#fff;font-size:16px;font-weight:600}
+.go:disabled{background:#1A2640;color:#6F80A3;cursor:not-allowed}
+</style>
+</helmet>
+<div style="width: 880px; height: 1380px; background: #05070D; color: #E8EEF9; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+<div style="height: 88px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; border-bottom: 1px solid #141C30">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="44" height="44" viewBox="0 0 120 120" role="img" aria-label="Logo de Sports.AI" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="55" stroke="#2F7BFF" stroke-width="5"></circle><circle cx="60" cy="60" r="46" stroke="#3FD0FF" stroke-opacity="0.35" stroke-width="1.5"></circle><g stroke="#E8EEF9" stroke-width="5"><path d="M60 40v22M60 46l-9-11M60 46l9-11M60 62l-8 10 4 10M60 62l8 10-2 10"></path><path d="M33 60l-5 16M31 64l-9 5M31 64l7 6M28 76l-8 9-6-2M28 76l8 8-2 10"></path><path d="M87 60l3 16M88 64l-8-3M88 64l9 3M90 76l-2 18M90 76l10 6 6-4"></path></g><g fill="#E8EEF9"><circle cx="60" cy="31" r="6"></circle><circle cx="32" cy="52" r="5"></circle><circle cx="88" cy="52" r="5"></circle></g><circle cx="72" cy="23" r="6" stroke="#3FD0FF" stroke-width="3"></circle><circle cx="107" cy="89" r="5" stroke="#3FD0FF" stroke-width="3"></circle><path d="M24 101q36 13 72 0" stroke="#3FD0FF" stroke-width="3"></path></svg>
+<div style="display: flex; flex-direction: column"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Sports<span style="color: #3FD0FF">.AI</span></span><span style="font-size: 12px; color: #8A9BBE; text-transform: uppercase; letter-spacing: 1.5px">Ficha de producto</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="display: flex; gap: 6px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span class="pd {{ d.on }}"></span></sc-for></div>
+<span style="font-size: 14px; color: #A9B8D6">Página {{ pageNum }} de 5</span>
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ back }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #23314F; border-radius: 12px; background: transparent; color: #E8EEF9; font-size: 14px">← Atrás</button></sc-if>
+</div>
+</div>
+
+<div style="flex: 1; display: flex; justify-content: center; padding: 36px 40px 24px; overflow-y: auto">
+<div style="width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 20px">
+
+<sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding-top: 24px">
+<div style="font-size: 13px; font-weight: 600; color: #3FD0FF; text-transform: uppercase; letter-spacing: 2px">Página 1 · Al entrar</div>
+<svg width="220" height="220" viewBox="0 0 120 120" role="img" aria-label="Logo de Sports.AI: tres deportistas en un círculo" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="55" stroke="#2F7BFF" stroke-width="4"></circle><circle cx="60" cy="60" r="46" stroke="#3FD0FF" stroke-opacity="0.35" stroke-width="1.2"></circle><g stroke="#E8EEF9" stroke-width="5"><path d="M60 40v22M60 46l-9-11M60 46l9-11M60 62l-8 10 4 10M60 62l8 10-2 10"></path><path d="M33 60l-5 16M31 64l-9 5M31 64l7 6M28 76l-8 9-6-2M28 76l8 8-2 10"></path><path d="M87 60l3 16M88 64l-8-3M88 64l9 3M90 76l-2 18M90 76l10 6 6-4"></path></g><g fill="#E8EEF9"><circle cx="60" cy="31" r="6"></circle><circle cx="32" cy="52" r="5"></circle><circle cx="88" cy="52" r="5"></circle></g><circle cx="72" cy="23" r="6" stroke="#3FD0FF" stroke-width="2.5"></circle><path d="M66 23h12M72 17v12" stroke="#3FD0FF" stroke-width="1.5"></path><circle cx="107" cy="89" r="5" stroke="#3FD0FF" stroke-width="2.5"></circle><path d="M24 101q36 13 72 0" stroke="#3FD0FF" stroke-width="2.5"></path></svg>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; font-weight: 700; letter-spacing: -1.5px; line-height: 1">Sports<span style="color: #3FD0FF">.AI</span></h1>
+<p style="margin: 0; font-size: 18px; color: #A9B8D6; line-height: 1.5; max-width: 480px">Asistente virtual para deportistas de alto rendimiento. Responde una pregunta por página y la app hace el resto.</p>
+<button onClick="{{ start }}" class="go" style="width: 320px; min-height: 56px; border-radius: 16px; font-size: 17px">Ingresar</button>
+<span style="font-size: 13px; color: #8A9BBE">App Android · Conectada a Google Calendar</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #3FD0FF; text-transform: uppercase; letter-spacing: 2px">Página 2 · Acción principal</div>
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15">¿Qué necesitas hoy, deportista?</h2>
+<sc-for list="{{ areas }}" as="a" hint-placeholder-count="5">
+<button class="op {{ a.on }}" onClick="{{ a.pick }}"><span class="rd"></span><span class="lt">{{ a.letter }}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ a.label }}</span><span style="font-size: 13px; color: #A9B8D6">{{ a.desc }}</span></span></button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #3FD0FF; text-transform: uppercase; letter-spacing: 2px">Página 3 · {{ areaLabel }}</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.15">Cuéntanos de ti</h2>
+<p style="margin: 0 0 4px; font-size: 15px; color: #A9B8D6; line-height: 1.5">Responde las preguntas y Sports.AI arma tu plan con tus respuestas.</p>
+<label for="q-sport" style="font-size: 17px; font-weight: 600"><span style="color: #3FD0FF">1.</span> ¿Qué deporte practicas y en qué posición?</label>
+<input id="q-sport" class="fld" value="{{ sportTxt }}" onChange="{{ setSport }}" placeholder="Ej.: fútbol, soy delantero">
+<div style="font-size: 17px; font-weight: 600; margin-top: 8px"><span style="color: #3FD0FF">2.</span> {{ question }}</div>
+<div role="radiogroup" aria-label="{{ question }}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+<button class="op {{ o.on }}" onClick="{{ o.pick }}" role="radio" aria-checked="{{ o.checked }}"><span class="rd"></span><span class="lt">{{ o.letter }}</span><span>{{ o.label }}</span></button>
+</sc-for>
+</div>
+<label for="q-need" style="font-size: 17px; font-weight: 600; margin-top: 8px"><span style="color: #3FD0FF">3.</span> {{ q2 }} <span style="font-size: 14px; font-weight: 400; color: #8A9BBE">(opcional)</span></label>
+<textarea id="q-need" class="fld" rows="3" value="{{ needTxt }}" onChange="{{ setNeed }}" placeholder="{{ ph2 }}" style="resize: none; line-height: 1.5"></textarea>
+<button class="go" onClick="{{ next }}" disabled="{{ cantNext }}" style="margin-top: 6px">Ver mi plan →</button>
+<sc-if value="{{ cantNext }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #8A9BBE">Responde la pregunta 1 y elige una opción en la 2 para continuar.</span></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 600; color: #3FD0FF; text-transform: uppercase; letter-spacing: 2px">Página 4 · {{ planKicker }}</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.15">{{ planTitle }}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="3"><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #1F4A6B; background: #0B1A2E; font-size: 13px; color: #A9B8D6">{{ c.k }}: <strong style="color: #E8EEF9">{{ c.v }}</strong></span></sc-for>
+</div>
+<p style="margin: 0 0 2px; font-size: 15px; color: #A9B8D6; line-height: 1.5">{{ planSub }}</p>
+<sc-if value="{{ isShoe }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 18px; border: 1px solid #23314F; border-radius: 14px; background: #0B1120; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Primero, mira qué tipo de pie tienes</div>
+<div style="font-size: 14px; color: #A9B8D6; line-height: 1.5">Moja la planta del pie, pisa un papel o cartón y mira la huella:</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 13px; line-height: 1.45; color: #D6E2F7">
+<div style="padding: 10px; border-radius: 10px; background: #0E1424"><strong style="color: #3FD0FF">Plano</strong><br>Se marca toda la planta.</div>
+<div style="padding: 10px; border-radius: 10px; background: #0E1424"><strong style="color: #3FD0FF">Neutro</strong><br>Se ve una curva en el medio.</div>
+<div style="padding: 10px; border-radius: 10px; background: #0E1424"><strong style="color: #3FD0FF">Cavo</strong><br>Solo talón y punta, casi nada del medio.</div>
+</div>
+</div>
+<sc-for list="{{ models }}" as="m" hint-placeholder-count="3">
+<div style="padding: 14px 18px; border: 1px solid #1E2A44; border-radius: 14px; background: #0B1120; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 12px; font-weight: 600; color: #3FD0FF; text-transform: uppercase; letter-spacing: 1.5px">{{ m.brand }}</span><span style="font-size: 12px; color: #A9B8D6; border: 1px solid #23314F; border-radius: 999px; padding: 3px 10px">{{ m.tag }}</span></div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">{{ m.model }}</div>
+<div style="font-size: 14px; color: #D6E2F7; line-height: 1.5"><strong style="color: #fff">Por qué:</strong> {{ m.why }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+<sc-if value="{{ m.hasOfficial }}" hint-placeholder-val="{{ true }}"><a href="{{ m.official }}" target="_blank" rel="noopener" aria-label="Tienda oficial de {{ m.brand }} (abre en una pestaña nueva)" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; background: #2F7BFF; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none">Tienda oficial {{ m.brand }} ↗</a></sc-if>
+<a href="{{ m.shop }}" target="_blank" rel="noopener" aria-label="Comparar precios de {{ m.brand }} {{ m.model }} en tiendas (abre en una pestaña nueva)" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #23314F; color: #E8EEF9; font-size: 14px; font-weight: 500; text-decoration: none">Comparar precios en tiendas ↗</a>
+</div>
+</div>
+</sc-for>
+<div style="padding: 12px 16px; border-radius: 12px; background: #0F2140; font-size: 14px; line-height: 1.5; color: #D6E2F7">{{ posTip }}</div>
+</sc-if>
+<sc-for list="{{ planItems }}" as="p" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 16px; padding: 10px 16px; border: 1px solid #1E2A44; border-radius: 14px; background: #0B1120">
+<div style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #132341; color: #3FD0FF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">{{ p.n }}</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{ p.name }}</span><span style="font-size: 14px; color: #A9B8D6">{{ p.detail }}</span></div>
+</div>
+</sc-for>
+<sc-if value="{{ showTip }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 18px; border-radius: 14px; background: #0F2140; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: #3FD0FF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"></path></svg>Consejo para tu sesión</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; font-size: 14px; line-height: 1.5; color: #D6E2F7">
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="color: #fff">Lleva agua</strong><span>Toma sorbos cada 15 a 20 minutos, aunque no tengas sed. Si la sesión pasa de 1 hora o hace calor, usa bebida con electrolitos.</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="color: #fff">Qué comer durante</strong><span>En sesiones largas, algo fácil de digerir: medio banano, un bocadillo, uvas pasas o un gel. Al terminar, proteína y carbohidrato en la primera hora.</span></div>
+</div>
+</div>
+</sc-if>
+<div style="padding: 10px 16px; border-radius: 12px; border: 1px dashed #4A5878; font-size: 13px; color: #A9B8D6; line-height: 1.5">{{ planNote }}</div>
+<button class="go" onClick="{{ next2 }}">Siguiente →</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS4 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #3FD0FF; text-transform: uppercase; letter-spacing: 2px">Página 5 · Qué pasa después</div>
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15">¿Lo agrego a tu calendario?</h2>
+<sc-for list="{{ calOpts }}" as="c" hint-placeholder-count="3">
+<button class="op {{ c.on }}" onClick="{{ c.pick }}"><span class="rd"></span><span class="lt">{{ c.letter }}</span><span>{{ c.label }}</span></button>
+</sc-for>
+<sc-if value="{{ hasCal }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 18px; border-radius: 14px; border: 1px solid #3FD0FF; font-size: 15px; line-height: 1.55; color: #8FE4FF">{{ calMsg }}</div>
+<button class="go" onClick="{{ restart }}">Nueva consulta</button>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+<p style="margin: 0; padding: 16px 40px 22px; border-top: 1px solid #141C30; font-size: 13px; color: #8A9BBE; line-height: 1.5">Negro (#05070D) y azul futurista (#2F7BFF, #3FD0FF). La app orienta y no reemplaza a un médico, fisioterapeuta o nutricionista. Precio y aseguradoras aliadas: [POR DEFINIR].</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1380}}'>
+class Component extends DCLogic {
+  buildPlan(areaKey, sportTxt, needTxt, ans) {
+const norm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const has = (t, words) => words.some((w) => t.indexOf(w) !== -1);
+const SPORTS = [
+  { k: 'futbol', label: 'Fútbol', w: ['futbol', 'soccer', 'futsal', 'microfutbol', 'banquitas'], focus: 'velocidad' },
+  { k: 'basket', label: 'Baloncesto', w: ['baloncesto', 'basket', 'basquet'], focus: 'salto' },
+  { k: 'atletismo', label: 'Atletismo', w: ['atletismo', 'atleta', 'correr', 'velocista', 'fondista', 'maraton', 'vallas', 'pista'], focus: 'velocidad' },
+  { k: 'voley', label: 'Voleibol', w: ['voleibol', 'voley', 'volley'], focus: 'salto' },
+  { k: 'natacion', label: 'Natación', w: ['natacion', 'nadar', 'nadador', 'piscina'], focus: 'resistencia' },
+  { k: 'ciclismo', label: 'Ciclismo', w: ['ciclismo', 'ciclista', 'bicicleta', 'bici', 'mtb'], focus: 'resistencia' },
+  { k: 'tenis', label: 'Tenis', w: ['tenis'], focus: 'agilidad' }
+];
+const POSITIONS = {
+  futbol: [['Portero', ['portero', 'arquero', 'golero']], ['Defensa', ['defensa', 'central', 'lateral', 'zaguero', 'defensor']], ['Volante', ['volante', 'mediocampista', 'medio', 'enganche', 'creativo']], ['Delantero', ['delantero', 'punta', 'extremo', 'atacante', 'goleador']]],
+  basket: [['Base', ['base', 'armador']], ['Escolta', ['escolta']], ['Alero', ['alero']], ['Pívot', ['pivot', 'poste', 'center']]],
+  atletismo: [['Velocista', ['velocista', '100', '200', 'sprint', 'vallas']], ['Fondista', ['fondista', 'fondo', 'maraton', '5k', '10k']], ['Saltador', ['saltador', 'salto largo', 'salto alto', 'triple']], ['Lanzador', ['lanzador', 'bala', 'disco', 'jabalina']]],
+  voley: [['Colocador', ['colocador', 'armador']], ['Líbero', ['libero']], ['Central', ['central']], ['Atacante', ['atacante', 'opuesto', 'punta', 'rematador']]]
+};
+const SPEC = {
+  futbol: { Delantero: [['Definición frente al arco', '4 series × 8 remates con ambas piernas'], ['Desmarque y arranque al espacio', '6 × 15 m']], Volante: [['Rondos de pase', '4 × 3 min a uno o dos toques'], ['Conducción con cambio de ritmo', '6 × 30 m']], Defensa: [['Duelos 1 contra 1', '6 × 30 s'], ['Juego aéreo', '3 × 8 saltos de cabeceo']], Portero: [['Reflejos y blocaje', '4 × 10 balones'], ['Desplazamiento lateral y estirada', '4 × 6 por lado']], _: [['Conducción y pase', '4 × 3 min'], ['Remate a portería', '3 × 8']] },
+  basket: { Base: [['Manejo con dos balones', '4 × 45 s'], ['Penetración y pase', '6 por lado']], Escolta: [['Tiro tras bote', '5 × 10 lanzamientos'], ['Salidas de bloqueo', '6 repeticiones']], Alero: [['Tiro de media distancia', '5 × 10'], ['Entrada a canasta por ambos lados', '4 × 6']], 'Pívot': [['Movimientos de poste bajo', '4 × 8'], ['Rebote ofensivo y defensivo', '4 × 10 saltos']], _: [['Tiro libre', '5 × 10'], ['Bandejas', '4 × 8']] },
+  atletismo: { Velocista: [['Salidas de tacos', '6 × 20 m'], ['Técnica de carrera (A, B, C)', '3 × 20 m cada una']], Fondista: [['Rodaje continuo', '35 minutos a ritmo suave'], ['Cambios de ritmo', '6 × 2 min']], Saltador: [['Carrera de impulso', '6 repeticiones'], ['Batida y técnica de vuelo', '5 × 4 saltos']], Lanzador: [['Técnica de lanzamiento', '5 × 6'], ['Lanzamiento de balón medicinal', '4 × 8']], _: [['Técnica de carrera', '3 × 20 m'], ['Progresivos', '4 × 80 m']] },
+  voley: { Colocador: [['Colocación a distintas zonas', '5 × 10'], ['Desplazamiento a la red', '6 × 20 s']], Atacante: [['Remate con aproximación', '5 × 6'], ['Saltos de bloqueo', '4 × 8']], Central: [['Bloqueo y desplazamiento', '4 × 8'], ['Ataque rápido', '5 × 6']], 'Líbero': [['Recepción de saque', '5 × 10'], ['Defensa con caídas', '4 × 6']], _: [['Recepción y pase', '5 × 10'], ['Saque', '4 × 10']] },
+  natacion: { _: [['Técnica de brazada', '8 × 50 m suave'], ['Series de ritmo', '6 × 100 m · pausa 30 s']] },
+  ciclismo: { _: [['Rodaje de base', '60 minutos en zona suave'], ['Intervalos en subida', '5 × 3 min']] },
+  tenis: { _: [['Golpes de fondo', '4 × 3 min de drive y revés'], ['Saque', '4 × 10 por lado']] },
+  _: { _: [['Técnica de tu deporte', '20 minutos de trabajo específico'], ['Gesto deportivo principal', '4 × 10 con tu entrenador']] }
+};
+const FOCUS = [
+  ['velocidad', 'Velocidad', ['velocidad', 'rapido', 'rapidez', 'sprint', 'arranque', 'explosiv', 'lento'], [['Sprints de 30 m', '6 repeticiones · pausa 90 s'], ['Arranques desde parado', '5 × 10 m']]],
+  ['fuerza', 'Fuerza', ['fuerza', 'fuerte', 'choque', 'potencia', 'musculo', 'debil'], [['Sentadilla trasera', '4 × 6 · pausa 2 min'], ['Peso muerto rumano', '3 × 8']]],
+  ['salto', 'Salto', ['salto', 'saltar', 'cabeceo', 'cabeza', 'vertical', 'rebote'], [['Saltos al cajón', '4 × 5'], ['Saltos sobre vallas', '4 × 6']]],
+  ['resistencia', 'Resistencia', ['resistencia', 'cansa', 'aguant', 'cardio', 'aire', 'fisico', 'ahogo'], [['Intervalos de 400 m', '6 repeticiones · pausa 1 min'], ['Fartlek', '15 minutos cambiando el ritmo']]],
+  ['agilidad', 'Agilidad', ['agilidad', 'agil', 'cambio de direccion', 'regate', 'reaccion', 'coordinacion'], [['Escalera de agilidad', '4 series'], ['Conos con cambio de dirección', '6 × 20 m']]],
+  ['tecnica', 'Técnica', ['tecnica', 'control', 'pase', 'tiro', 'definicion', 'punteria', 'precision', 'toque', 'fallo'], [['Repetición del gesto técnico', '4 × 10 con corrección en video'], ['Ejercicio de precisión', '3 × 10']]],
+  ['flex', 'Flexibilidad', ['flexib', 'movilidad', 'elastic', 'estir', 'rigido'], [['Movilidad de cadera y tobillo', '10 minutos'], ['Estiramientos dinámicos', '2 rondas']]]
+];
+const INJ = [['Tobillo', ['tobillo']], ['Rodilla', ['rodilla', 'menisco', 'ligamento']], ['Isquiotibiales', ['isquio', 'posterior']], ['Hombro', ['hombro']], ['Espalda', ['espalda', 'lumbar']], ['Pantorrilla', ['pantorrilla', 'gemelo']], ['Cuádriceps', ['cuadriceps', 'muslo']], ['Muñeca', ['muneca', 'mano']], ['Cadera', ['cadera', 'ingle', 'pubalgia']]];
+const SPECIALISTS = [['Fisioterapeuta', ['fisio', 'terapia']], ['Nutricionista', ['nutri', 'dieta', 'comida']], ['Ortopedista', ['ortoped', 'hueso', 'fractura']], ['Psicólogo deportivo', ['psico', 'ansiedad', 'nervios', 'mental']], ['Podólogo', ['podolog', 'pie']]];
+const SHOES = [
+  [['Soporte de arco', 'Plantilla o calzado con arco firme'], ['Contrafuerte de talón', 'Que el talón no se vaya hacia adentro'], ['Horma', 'Ancha y estable'], ['Tenis de entreno', 'Modelo de estabilidad'], ['Revisión', 'Valoración con podólogo']],
+  [['Horma estándar', 'Sin corrección especial'], ['Peso', 'Ligero para tu posición'], ['Tenis de entreno', 'Modelo neutro con buena amortiguación'], ['Talla', 'Deja un dedo de espacio al frente'], ['Cambio', 'Renueva el calzado cada temporada']],
+  [['Amortiguación', 'Extra en talón y antepié'], ['Suela flexible', 'Para absorber mejor el impacto'], ['Plantilla', 'Acolchada'], ['Tenis de entreno', 'Modelo neutro muy amortiguado'], ['Revisión', 'Valoración con podólogo']]
+];
+const MEALS = [
+  ['Ganar masa muscular', ['masa', 'musculo', 'subir', 'volumen', 'engordar'], [['Desayuno', 'Huevos, arepa o pan integral y fruta'], ['Antes de entrenar', 'Banano con mantequilla de maní'], ['Después de entrenar', 'Batido o yogur con proteína y avena'], ['Almuerzo', 'Carne o pollo, arroz, fríjoles y ensalada'], ['Cena', 'Pescado, papa y verduras']]],
+  ['Energía para competir', ['energia', 'competir', 'rendir', 'partido', 'cansa'], [['Desayuno', 'Avena con fruta y una fuente de proteína'], ['Antes de entrenar (2 h)', 'Pasta o arroz con poca grasa'], ['Durante', 'Agua o bebida con electrolitos'], ['Después de entrenar', 'Fruta y yogur'], ['Cena', 'Proteína magra, arroz y ensalada']]],
+  ['Recuperarme mejor', ['recuper', 'lesion', 'dolor'], [['Desayuno', 'Yogur, fruta roja y frutos secos'], ['Media mañana', 'Fruta y un puñado de nueces'], ['Almuerzo', 'Pescado, legumbres y verduras de colores'], ['Algo', 'Leche o kumis con fruta'], ['Cena', 'Proteína ligera y verduras']]],
+  ['Controlar mi peso', ['peso', 'bajar', 'adelgaz', 'grasa'], [['Desayuno', 'Huevos, fruta y café o té'], ['Media mañana', 'Fruta o yogur natural'], ['Almuerzo', 'Media porción de arroz, proteína y mucha verdura'], ['Algo', 'Palitos de verdura o una fruta'], ['Cena', 'Proteína magra y verduras']]]
+];
+const SHOE_MODELS = {
+  futbol: [
+    [['Adidas', 'Predator', 'Horma más ancha y estable, con buen soporte en el mediopié. Admite plantilla con arco.'], ['Mizuno', 'Morelia Neo', 'Cuero suave que se adapta al pie ancho o plano y no aprieta el arco.'], ['Nike', 'Tiempo Legend', 'Estable y cómodo; deja espacio para una plantilla de soporte.']],
+    [['Adidas', 'F50', 'Ultraligero y ajustado: ideal para velocidad y arranques explosivos.'], ['Nike', 'Mercurial Vapor', 'Ligero y con tracción agresiva para cambios de ritmo.'], ['Puma', 'Future', 'Ajuste adaptable al empeine; da control de balón para volantes.']],
+    [['Adidas', 'Copa Pure', 'Cuero acolchado que reparte la presión del arco alto.'], ['Nike', 'Tiempo Legend', 'Más amortiguación que otros guayos; reduce el impacto en talón y antepié.'], ['Mizuno', 'Morelia Neo', 'Suela flexible y cuero que amortigua cada pisada.']]
+  ],
+  atletismo: [
+    [['ASICS', 'Gel-Kayano', 'Estabilidad que controla la pronación típica del pie plano.'], ['Brooks', 'Adrenaline GTS', 'Sistema de guía que mantiene la rodilla alineada al correr.'], ['Saucony', 'Guide', 'Soporte medial y buena amortiguación para entrenar todos los días.']],
+    [['Nike', 'Pegasus', 'Versátil y cómoda para rodajes y series.'], ['Adidas', 'Adizero Boston', 'Ligera y reactiva para trabajar ritmo.'], ['ASICS', 'Novablast', 'Mucho rebote para entrenar con alegría.']],
+    [['ASICS', 'Gel-Nimbus', 'Máxima amortiguación para el impacto que no absorbe el arco alto.'], ['Hoka', 'Clifton', 'Suela gruesa y blanda; protege talón y antepié.'], ['Brooks', 'Glycerin', 'Pisada suave y neutra, sin corrección.']]
+  ],
+  basket: [
+    [['Nike', 'LeBron', 'Base ancha y estable, mucha sujeción para el pie plano.'], ['Adidas', 'Harden Vol.', 'Horma amplia y buena contención lateral.'], ['Jordan', 'Air Jordan', 'Soporte de tobillo y mediopié para aterrizar seguro.']],
+    [['Nike', 'G.T. Cut', 'Ligera y pegada al piso para cambios de dirección.'], ['Under Armour', 'Curry', 'Baja y rápida, ideal para bases y escoltas.'], ['Adidas', 'Anthony Edwards (AE)', 'Equilibrio entre amortiguación y respuesta.']],
+    [['Nike', 'G.T. Jump', 'Amortiguación pensada para saltar y caer protegido.'], ['Nike', 'LeBron', 'Mucha amortiguación en todo el pie.'], ['Adidas', 'Harden Vol.', 'Espuma gruesa que suaviza los aterrizajes.']]
+  ],
+  voley: [
+    [['Mizuno', 'Wave Momentum', 'Estabilidad lateral y soporte para pie plano.'], ['ASICS', 'Gel-Rocket', 'Estable y económica para empezar.'], ['ASICS', 'Sky Elite FF', 'Buena base para saltar y caer alineado.']],
+    [['ASICS', 'Sky Elite FF', 'Ligera y reactiva para saltar más.'], ['Mizuno', 'Wave Lightning', 'Rápida en los desplazamientos cortos.'], ['Nike', 'Zoom Hyperace', 'Agarre y respuesta en la cancha.']],
+    [['Mizuno', 'Wave Momentum', 'Placa Wave que amortigua cada caída.'], ['ASICS', 'Netburner Ballistic FF', 'Espuma suave para el arco alto.'], ['ASICS', 'Sky Elite FF', 'Amortiguación en el antepié para saltar.']]
+  ],
+  tenis: [
+    [['ASICS', 'Gel-Resolution', 'Muy estable en los desplazamientos laterales.'], ['Adidas', 'Barricade', 'Soporte firme y suela muy duradera.'], ['Nike', 'Vapor Pro', 'Sujeción del mediopié a buen precio.']],
+    [['Nike', 'Vapor Pro', 'Ligera para moverse rápido en la cancha.'], ['ASICS', 'Solution Speed FF', 'Rápida y reactiva.'], ['Adidas', 'Barricade', 'Durable para entrenar mucho.']],
+    [['ASICS', 'Gel-Resolution', 'Gel en talón y antepié para amortiguar.'], ['ASICS', 'Gel-Challenger', 'Cómoda y acolchada.'], ['Adidas', 'Barricade', 'Buena amortiguación y estabilidad.']]
+  ],
+  ciclismo: [
+    [['Specialized', 'S-Works Torch', 'Horma ancha disponible; úsala con plantilla de arco.'], ['Shimano', 'RC', 'Suela rígida que transmite toda tu fuerza al pedal.'], ['Fizik', 'Tempo', 'Cómoda para rodajes largos.']],
+    [['Shimano', 'RC', 'Suela rígida y ajuste preciso.'], ['Specialized', 'S-Works Torch', 'Ligera y eficiente.'], ['Fizik', 'Tempo', 'Buena relación precio y comodidad.']],
+    [['Specialized', 'S-Works Torch', 'Combínala con plantilla de arco alto.'], ['Shimano', 'RC', 'Ajuste con rueda que no presiona el empeine alto.'], ['Fizik', 'Tempo', 'Interior acolchado para el arco alto.']]
+  ],
+  natacion: [
+    [['Nike', 'Metcon', 'Base plana y estable para el gimnasio fuera del agua.'], ['Reebok', 'Nano', 'Estable para trabajo de fuerza.'], ['Chanclas', 'Antideslizantes', 'Para caminar seguro en la piscina.']],
+    [['Nike', 'Metcon', 'Para la preparación física en seco.'], ['Reebok', 'Nano', 'Versátil para fuerza y saltos.'], ['Chanclas', 'Antideslizantes', 'Para caminar seguro en la piscina.']],
+    [['Nike', 'Pegasus', 'Amortiguada para el trabajo en seco.'], ['Reebok', 'Nano', 'Para fuerza en el gimnasio.'], ['Chanclas', 'Antideslizantes', 'Para caminar seguro en la piscina.']]
+  ],
+  _: [
+    [['Brooks', 'Adrenaline GTS', 'Estabilidad para pie plano en cualquier entreno.'], ['ASICS', 'Gel-Kayano', 'Controla la pronación.'], ['Nike', 'Metcon', 'Base estable para el gimnasio.']],
+    [['Nike', 'Pegasus', 'Versátil para entrenar.'], ['Nike', 'Metcon', 'Para fuerza en el gimnasio.'], ['Adidas', 'Ultraboost', 'Cómoda para el día a día.']],
+    [['ASICS', 'Gel-Nimbus', 'Máxima amortiguación para el arco alto.'], ['Hoka', 'Clifton', 'Suela blanda que protege del impacto.'], ['Adidas', 'Ultraboost', 'Espuma suave y cómoda.']]
+  ]
+};
+const POS_TIP = {
+  Delantero: 'Como delantero, prioriza ligereza y tracción para arrancar: F50 o Mercurial son las más rápidas.', Volante: 'Como volante, busca control de balón y comodidad para 90 minutos: Puma Future o Predator.', Defensa: 'Como defensa, prioriza estabilidad y protección en los choques: Predator o Tiempo.', Portero: 'Como portero, busca estabilidad y buen agarre lateral: Predator te da control en saques y despejes.',
+  Base: 'Como base, elige calzado bajo y rápido para cambios de dirección.', Escolta: 'Como escolta, busca agarre y ligereza para salir de bloqueos.', Alero: 'Como alero, equilibra amortiguación y velocidad.', 'Pívot': 'Como pívot, prioriza amortiguación y soporte de tobillo para el rebote.',
+  Velocista: 'Para competir en pista usa clavos de velocidad; los modelos de arriba son para entrenar.', Fondista: 'Para competir, una zapatilla ligera de carrera; para entrenar, las de arriba.', Saltador: 'Para competir usa clavos de salto específicos de tu prueba.', Lanzador: 'Para competir usa calzado de lanzamiento con suela lisa para girar.',
+  Colocador: 'Como colocador, busca rapidez en desplazamientos cortos.', 'Líbero': 'Como líbero, prioriza agarre y estabilidad baja para defender.', Central: 'Como central, prioriza amortiguación para tantos saltos de bloqueo.', Atacante: 'Como atacante, busca rebote en el antepié para saltar más.'
+};
+const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f ? f[0] : null; };
+
+
+  const st = norm(sportTxt), nt = norm(needTxt), both = st + ' ' + nt;
+  const sp = SPORTS.find((x) => has(st, x.w)) || null;
+  const sportLabel = sp ? sp.label : (sportTxt.split(/[,.;]/)[0].trim() || 'tu deporte');
+  const pos = sp && POSITIONS[sp.k] ? findIn(st, POSITIONS[sp.k]) : null;
+  const chips = [{ k: 'Deporte', v: sportLabel }];
+  if (pos) chips.push({ k: 'Posición', v: pos });
+  const who = (pos ? pos.toLowerCase() + ' de ' : '') + (sp ? sp.label.toLowerCase() : sportLabel);
+  const raw = (needTxt || '').trim();
+  const note = raw ? { k: 'Comentaste', v: raw.length > 40 ? raw.slice(0, 40) + '…' : raw } : null;
+  if (areaKey === 'ent') {
+    const optKey = ['fuerza', 'velocidad', 'salto', 'resistencia'][ans];
+    let foci = FOCUS.filter((f) => f[0] === optKey).concat(FOCUS.filter((f) => f[0] !== optKey && has(nt, f[2])));
+    foci = foci.slice(0, 2);
+    chips.push({ k: 'A mejorar', v: foci.map((f) => f[1]).join(' y ') });
+    const specSet = SPEC[sp ? sp.k : '_'] || SPEC._;
+    const spec = specSet[pos] || specSet._;
+    const fx = foci.length === 1 ? foci[0][3] : [foci[0][3][0], foci[1][3][0]];
+    return { kicker: 'Tu rutina', title: 'Rutina para ' + who, sub: 'Enfocada en ' + foci.map((f) => f[1].toLowerCase()).join(' y ') + '. 4 sesiones por semana de 50 a 60 minutos.', chips, items: [['Calentamiento dinámico', '10 minutos de movilidad y activación'], spec[0], spec[1], fx[0], fx[1], ['Vuelta a la calma', 'Estiramientos y respiración · 10 minutos']] };
+  }
+  if (areaKey === 'rec') {
+    const inj = ['Tobillo', 'Rodilla', 'Isquiotibiales', 'Hombro'][ans];
+    chips.push({ k: 'Lesión', v: inj });
+    if (note) chips.push(note);
+    const z = inj ? inj.toLowerCase() : 'la zona lesionada';
+    return { kicker: 'Tu plan de recuperación', title: 'Recuperación' + (inj ? ': ' + inj : ''), sub: 'Avanza de fase solo cuando no haya dolor y tu especialista lo apruebe.', chips, items: [['Fase 1 · Protección', 'Reposo relativo, hielo 15 min 3 veces al día y compresión en ' + z], ['Fase 2 · Movilidad', 'Ejercicios de rango de movimiento sin carga'], ['Fase 3 · Fortalecimiento', 'Bandas elásticas 3 × 15 y trabajo de equilibrio'], ['Fase 4 · Regreso a ' + (sp ? sp.label.toLowerCase() : 'tu deporte'), 'Gestos de ' + who + ' sin contacto, de menos a más'], ['Alta para competir', 'Valoración final con tu especialista']] };
+  }
+  if (areaKey === 'cit') {
+    const spc = ['Deportólogo', 'Fisioterapeuta', 'Ortopedista', 'Nutricionista'][ans];
+    chips.push({ k: 'Especialista', v: spc });
+    if (note) chips.push(note);
+    return { kicker: 'Tus citas disponibles', title: 'Citas con ' + spc.toLowerCase(), sub: 'Profesionales que cubre tu seguro: [Tu seguro / EPS].', chips, items: [['Dr(a). [Nombre]', '[Clínica 1] · Jue 17 dic · 8:00 a. m.'], ['Dr(a). [Nombre]', '[Clínica 2] · Vie 18 dic · 2:30 p. m.'], ['Dr(a). [Nombre]', '[Clínica 3] · Lun 21 dic · 10:00 a. m.'], ['Teleconsulta', 'Mar 22 dic · 6:00 p. m.'], ['Lleva a la cita', 'Exámenes e historial de lesiones como ' + who]] };
+  }
+  if (areaKey === 'cal') {
+    const foot = [0, 1, 2, -1][ans];
+    chips.push({ k: 'Pie', v: ['Plano', 'Neutro', 'Cavo'][foot] || 'Por descubrir' });
+    if (note) chips.push(note);
+    const set = SHOE_MODELS[sp && SHOE_MODELS[sp.k] ? sp.k : '_'];
+    const FT = ['Pie plano', 'Pie neutro', 'Pie cavo'];
+    const SITES = { Adidas: (q) => 'https://www.adidas.co/search?q=' + q, Nike: (q) => 'https://www.nike.com/w?q=' + q, Jordan: (q) => 'https://www.nike.com/w?q=' + q, Puma: () => 'https://www.puma.com', Mizuno: () => 'https://www.mizuno.com', ASICS: () => 'https://www.asics.com', Brooks: () => 'https://www.brooksrunning.com', Saucony: () => 'https://www.saucony.com', Hoka: () => 'https://www.hoka.com', 'Under Armour': () => 'https://www.underarmour.com', Specialized: () => 'https://www.specialized.com', Shimano: () => 'https://bike.shimano.com', Fizik: () => 'https://www.fizik.com', Reebok: () => 'https://www.reebok.com' };
+    const card = (m, tag) => {
+      const q = encodeURIComponent(m[0] === 'Chanclas' ? 'chanclas antideslizantes piscina' : m[0] + ' ' + m[1]);
+      const site = SITES[m[0]];
+      return { brand: m[0], model: m[1], why: m[2], tag, hasOfficial: !!site, official: site ? site(encodeURIComponent(m[1])) : '', shop: 'https://www.google.com/search?tbm=shop&q=' + q };
+    };
+    const models = foot >= 0
+      ? set[foot].map((m) => card(m, FT[foot]))
+      : [0, 1, 2].map((f) => card(set[f][0], 'Si tienes ' + FT[f].toLowerCase()));
+    const surf = sp && sp.k === 'futbol' ? ' Elige la suela según la cancha: FG para césped natural, AG para sintético e IC para sala.' : '';
+    const posTip = (POS_TIP[pos] || 'Elige el modelo según tu tipo de pie y pruébatelo con las medias que usas para entrenar.') + surf + (foot === 0 ? ' Con pie plano, suma una plantilla con soporte de arco.' : foot === 2 ? ' Con pie cavo, una plantilla acolchada ayuda mucho.' : '');
+    return { kicker: 'Tu calzado recomendado', title: 'Calzado para ' + who, sub: foot >= 0 ? 'Modelos recomendados para tu tipo de pie y tu deporte.' : 'Haz la prueba de la huella y elige el modelo que corresponde a tu pie.', chips, items: [], shoe: true, models, posTip };
+  }
+  const meal = MEALS[ans];
+  chips.push({ k: 'Objetivo', v: meal[0] });
+  if (note) chips.push(note);
+  return { kicker: 'Tu plan de comidas', title: 'Plan de comidas: ' + meal[0].toLowerCase(), sub: 'Ajustado a tus entrenos de ' + (sp ? sp.label.toLowerCase() : 'tu deporte') + '. Bebe agua todo el día y repón líquidos al entrenar.', chips, items: meal[2] };
+}
+
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, area: null, ans: null, sportTxt: '', needTxt: '', cal: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const L = ['A', 'B', 'C', 'D', 'E'];
+    const AREAS = [
+      { key: 'ent', label: 'Entrenamiento', desc: 'Rutinas para destacar en competencia', q: '¿Qué quieres mejorar?', opts: ['+ Fuerza', '+ Velocidad', '+ Salto', '+ Resistencia'], q2: '¿Qué más sientes que debes mejorar?', ph2: 'Ej.: fallo mucho de cabeza y me cuesta el cambio de dirección', item: 'la rutina' },
+      { key: 'rec', label: 'Recuperación', desc: 'Plan cuando estás lesionado', q: '¿Dónde es tu lesión?', opts: ['Tobillo', 'Rodilla', 'Isquiotibiales', 'Hombro'], q2: '¿Cómo te lesionaste o qué sientes?', ph2: 'Ej.: me torcí el tobillo en un partido hace una semana', item: 'el plan de recuperación' },
+      { key: 'cit', label: 'Citas médicas', desc: 'Especialistas de tu seguro', q: '¿Qué especialista necesitas?', opts: ['Deportólogo', 'Fisioterapeuta', 'Ortopedista', 'Nutricionista'], q2: '¿Qué debe saber el especialista?', ph2: 'Ej.: me duele la rodilla al frenar', item: 'la cita' },
+      { key: 'cal', label: 'Recomendación de calzado', desc: 'Guayos y tenis para tu pie', q: '¿Qué tipo de pie tienes?', opts: ['Plano', 'Neutro', 'Cavo', 'No sé'], q2: '¿Sientes alguna molestia en los pies?', ph2: 'Ej.: me duelen los arcos después de entrenar', item: 'un recordatorio para probarte el calzado' },
+      { key: 'nut', label: 'Nutrición', desc: 'Comidas e hidratación', q: '¿Cuál es tu objetivo?', opts: ['Ganar masa muscular', 'Energía para competir', 'Recuperarme mejor', 'Controlar mi peso'], q2: '¿Algo más sobre tu alimentación?', ph2: 'Ej.: entreno temprano y casi no desayuno', item: 'los recordatorios de comidas' }
+    ];
+    const a = s.area === null ? null : AREAS[s.area];
+    const plan = a && s.step >= 3 ? this.buildPlan(a.key, s.sportTxt, s.needTxt, s.ans) : null;
+    const CAL = ['Sí, agregar a Google Calendar', 'Recordármelo más tarde', 'No, gracias'];
+    const calMsgs = a ? ['Listo: ' + a.item + ' quedó guardado en tu Google Calendar con recordatorio.', 'Te lo recordaré más tarde para agregarlo a tu calendario.', 'Entendido, no se agregó al calendario. Lo encuentras en la app cuando quieras.'] : [];
+    return {
+      isS0: s.step === 0, isS1: s.step === 1, isS2: s.step === 2, isS3: s.step === 3, isS4: s.step === 4,
+      pageNum: s.step + 1, canBack: s.step > 0,
+      dots: [0, 1, 2, 3, 4].map((i) => ({ on: i <= s.step ? 'on' : '' })),
+      back: () => this.setState({ step: s.step - 1, cal: null }),
+      start: () => this.setState({ step: 1 }),
+      areas: AREAS.map((x, i) => ({ letter: L[i], label: x.label, desc: x.desc, on: s.area === i ? 'on' : '', pick: () => this.setState({ area: i, ans: null, cal: null, step: 2 }) })),
+      question: a ? a.q : '',
+      options: a ? a.opts.map((o, i) => ({ letter: L[i].toLowerCase(), label: o, on: s.ans === i ? 'on' : '', checked: s.ans === i ? 'true' : 'false', pick: () => this.setState({ ans: i }) })) : [],
+      areaLabel: a ? a.label : '', q2: a ? a.q2 : '', ph2: a ? a.ph2 : '',
+      sportTxt: s.sportTxt, needTxt: s.needTxt,
+      setSport: (e) => this.setState({ sportTxt: e.target.value }),
+      setNeed: (e) => this.setState({ needTxt: e.target.value }),
+      cantNext: s.sportTxt.trim().length === 0 || s.ans === null,
+      next: () => { if (s.sportTxt.trim() && s.ans !== null) this.setState({ step: 3, cal: null }); },
+      planKicker: plan ? plan.kicker : '', planTitle: plan ? plan.title : '', planSub: plan ? plan.sub : '',
+      chips: plan ? plan.chips : [],
+      isShoe: !!(plan && plan.shoe), models: plan && plan.models ? plan.models : [], posTip: plan && plan.posTip ? plan.posTip : '',
+      showTip: !!(a && (a.key === 'ent' || a.key === 'rec')),
+      planNote: a && a.key === 'cal' ? 'Modelos de referencia: verifica disponibilidad y pruébatelos antes de comprar.' : 'Ejemplo provisional: aquí irá la rutina definitiva.',
+      planItems: plan ? plan.items.map((it, i) => ({ n: i + 1, name: it[0], detail: it[1] })) : [],
+      next2: () => this.setState({ step: 4, cal: null }),
+      calOpts: CAL.map((c, i) => ({ letter: L[i].toLowerCase(), label: c, on: s.cal === i ? 'on' : '', pick: () => this.setState({ cal: i }) })),
+      hasCal: s.cal !== null, calMsg: s.cal !== null ? calMsgs[s.cal] : '',
+      restart: () => this.setState({ step: 1, area: null, ans: null, sportTxt: '', needTxt: '', cal: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
