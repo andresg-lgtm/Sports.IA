@@ -616,7 +616,7 @@ a.sa-secondary {
 /* En computador: la app horizontal, más ancha y más baja (como una tablet acostada). */
 @media (min-width: 900px) {
   .sa-phone {
-    max-width: 1040px;
+    max-width: 1400px;
     height: min(660px, calc(100dvh - 90px));
   }
   .sa-sugGrid {
@@ -626,8 +626,8 @@ a.sa-secondary {
   .sa-list,
   .sa-chips,
   .sa-composer {
-    padding-left: max(18px, calc((100% - 860px) / 2));
-    padding-right: max(18px, calc((100% - 860px) / 2));
+    padding-left: max(18px, calc((100% - 1000px) / 2));
+    padding-right: max(18px, calc((100% - 1000px) / 2));
   }
   .sa-welcome > *,
   .sa-account > * {
