@@ -1,6 +1,6 @@
 "use client";
 
-// Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (EPS opcional y calendario) y chat con IA.
+// Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (calendario) y chat con IA.
 // El chat le pregunta al servidor qué responder en /api/chat. La voz llega en la Capa 5 (ElevenLabs).
 
 import Image from "next/image";
@@ -11,7 +11,7 @@ import { Logo, s } from "./ui";
 import PerfilForm from "./PerfilForm";
 import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
 
-type Perfil = { name: string; email: string; eps: string; cal: boolean };
+type Perfil = { name: string; email: string; cal: boolean };
 type Enlace = { label: string; url: string };
 type Foto = { src: string; alt: string; credito: string; fuente: string };
 type Mensaje = { role: "user" | "bot"; text: string; links?: Enlace[]; img?: Foto | null };
@@ -31,7 +31,7 @@ export default function SportsApp() {
   const [invitado, setInvitado] = useState(false);
 
   const nombre = user ? [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email.split("@")[0] : "";
-  const perfil: Perfil | null = user && datos ? { name: nombre, email: user.email, eps: datos.eps, cal: datos.cal } : null;
+  const perfil: Perfil | null = user && datos ? { name: nombre, email: user.email, cal: datos.cal } : null;
 
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [entrada, setEntrada] = useState("");
@@ -72,7 +72,7 @@ export default function SportsApp() {
         fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: t, mode: modo, stage: etapa, ctx, profile: perfil, historial: mensajes.slice(-10).map((m) => ({ role: m.role, text: m.text })) }),
+          body: JSON.stringify({ text: t, mode: modo, stage: etapa, ctx, historial: mensajes.slice(-10).map((m) => ({ role: m.role, text: m.text })) }),
         }),
         new Promise((r) => setTimeout(r, 600)),
       ]);
@@ -137,7 +137,7 @@ export default function SportsApp() {
             <div className={s.regHead}>
               <Logo size={88} />
               <h1>¡Hola, {nombre.split(" ")[0]}!</h1>
-              <p>Completa tu perfil. Tu EPS es opcional: así te oriento mejor cuando necesites un médico.</p>
+              <p>Ya casi. Si quieres, conecta tu calendario y entra a entrenar.</p>
             </div>
             <div className={s.accountRow}>
               <span>Tu cuenta</span>

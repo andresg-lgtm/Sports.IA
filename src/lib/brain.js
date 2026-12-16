@@ -121,10 +121,6 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
     return { text, links, img };
   }
 
-  prof() { return this.state.profile || { name: '', email: '', eps: '', cal: true }; }
-  hasEps() { return Boolean(this.prof().eps); }
-  noEps() { return { text: 'Para buscarte citas médicas necesito saber tu EPS. Es opcional: si quieres, toca tu inicial arriba a la derecha y agrégala en Mi cuenta. Mientras tanto te ayudo con tu rutina, recuperación, calzado o comida.', mode: null, stage: null, chips: ['Arma mi rutina', '¿Qué guayos me sirven?'] }; }
-  epsName() { const e = this.prof().eps; return !e ? 'tu seguro ([Tu seguro / EPS])' : e === 'Prepagada / otra' ? 'tu seguro' : 'tu EPS ' + e; }
   noCal() { return 'La dejé guardada aquí en el chat, pero todavía no tienes Google Calendar conectado. Toca tu inicial, arriba a la derecha, conéctalo y te la agendo.'; }
 
 

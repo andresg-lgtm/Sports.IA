@@ -16,9 +16,6 @@ export const s = {
   composerInput: "sa-composerInput",
   error: "sa-error",
   label: "sa-label",
-  epsGrid: "sa-epsGrid",
-  eps: "sa-eps",
-  epsOn: "sa-epsOn",
   calCard: "sa-calCard",
   calText: "sa-calText",
   calTitle: "sa-calTitle",
@@ -67,7 +64,6 @@ export const s = {
   back: "sa-back",
 };
 
-export const EPS = ["Sura", "Sanitas", "Nueva EPS", "Compensar", "Salud Total", "Famisanar", "Coosalud", "Mutual Ser", "Prepagada / otra"];
 
 // Logo: el velocista de cintas con la explosión de pintura y el balón (public/logo.svg).
 export function Logo({ size }: { size: number }) {

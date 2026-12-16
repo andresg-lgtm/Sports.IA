@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Marca de agua: balones de varios deportes, en líneas suaves -->
+  <defs>
+    <g id="futbol"><circle r="20"/><path d="M0 -7 L6.7 -2.2 L4.1 5.7 L-4.1 5.7 L-6.7 -2.2 Z" fill="#9DB8FF"/><path d="M0 -7 V-20 M6.7 -2.2 L19 -6.2 M4.1 5.7 L11.8 16.2 M-4.1 5.7 L-11.8 16.2 M-6.7 -2.2 L-19 -6.2"/></g>
+    <g id="baloncesto"><circle r="20"/><path d="M0 -20 V20 M-20 0 H20 M-14 -14 Q-5 0 -14 14 M14 -14 Q5 0 14 14"/></g>
+    <g id="tenis"><circle r="20"/><path d="M-12 -16 Q2 0 -12 16 M12 -16 Q-2 0 12 16"/></g>
+    <g id="voleibol"><circle r="20"/><path d="M0 0 Q12 -8 6 -19 M0 0 Q-14 -2 -19 6 M0 0 Q2 14 14 14 M-6 -19 Q8 -10 18 -8 M-15 13 Q-12 -4 -2 -12 M17 10 Q4 4 -4 18"/></g>
+    <g id="beisbol"><circle r="20"/><path d="M-13 -15 Q-4 0 -13 15 M13 -15 Q4 0 13 15 M-12 -9 l3 -1 M-10 -3 l3 0 M-10 3 l3 0 M-12 9 l3 1 M12 -9 l-3 -1 M10 -3 l-3 0 M10 3 l-3 0 M12 9 l-3 1"/></g>
+    <g id="americano"><ellipse rx="24" ry="14"/><path d="M-9 0 H9 M-6 -3 V3 M-2 -3 V3 M2 -3 V3 M6 -3 V3 M-17 -8 Q-14 0 -17 8 M17 -8 Q14 0 17 8"/></g>
+  </defs>
+  <g fill="none" stroke="#9DB8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.07">
+    <use href="#futbol" transform="translate(36 38) rotate(-12)"/>
+    <use href="#baloncesto" transform="translate(126 26) rotate(18)"/>
+    <use href="#tenis" transform="translate(204 64) rotate(-20) scale(0.75)"/>
+    <use href="#americano" transform="translate(80 108) rotate(-30)"/>
+    <use href="#voleibol" transform="translate(178 140) rotate(10)"/>
+    <use href="#beisbol" transform="translate(28 168) rotate(25) scale(0.85)"/>
+    <use href="#futbol" transform="translate(110 200) rotate(30) scale(0.8)"/>
+    <use href="#baloncesto" transform="translate(214 218) rotate(-15) scale(0.7)"/>
+  </g>
+</svg>

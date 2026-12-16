@@ -39,12 +39,11 @@ Cosas que debes saber de la app:
 - La app no agenda citas ni calendario. Si necesitan médico, explícales que pidan la cita con su EPS (por la app o la línea de su EPS) y con qué especialista (deportólogo, fisioterapeuta, ortopedista o nutricionista).`;
 
 /** Lo que la IA puede saber del deportista, sin datos personales. */
-export type ContextoIA = { deporte?: string; posicion?: string; tieneEps: boolean };
+export type ContextoIA = { deporte?: string; posicion?: string };
 
 function contexto(c: ContextoIA) {
   const partes = [
     c.deporte ? `Deporte: ${c.deporte}${c.posicion ? `, posición ${c.posicion}` : ""}.` : "Todavía no sabes su deporte.",
-    c.tieneEps ? "Guardó su EPS en la app." : "No guardó EPS en la app.",
   ];
   return partes.filter(Boolean).join(" ");
 }

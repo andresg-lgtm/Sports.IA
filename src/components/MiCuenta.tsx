@@ -1,6 +1,6 @@
 "use client";
 
-// Página privada "Mi cuenta": datos de la cuenta de WorkOS, EPS, calendario y cerrar sesión.
+// Página privada "Mi cuenta": datos de la cuenta de WorkOS, calendario y cerrar sesión.
 
 import Link from "next/link";
 import { useState } from "react";
@@ -39,7 +39,7 @@ export default function MiCuenta({ userId, nombre, correo }: Props) {
 
           {datos !== undefined && (
             <PerfilForm
-              key={datos ? `${datos.eps}-${datos.cal}` : "nuevo"}
+              key={datos ? `cal-${datos.cal}` : "nuevo"}
               inicial={datos}
               textoBoton="Guardar cambios"
               alGuardar={(d) => {

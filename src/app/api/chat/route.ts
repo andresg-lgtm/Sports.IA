@@ -4,24 +4,12 @@
 import { reply } from "@/lib/brain";
 import { iaDisponible, responderConIA, type Turno } from "@/lib/ia";
 
-type Perfil = { name: string; email: string; eps: string; cal: boolean };
-
 function esObjeto(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
 function texto(v: unknown, max: number): string {
   return typeof v === "string" ? v.slice(0, max) : "";
-}
-
-function leerPerfil(v: unknown): Perfil | null {
-  if (!esObjeto(v)) return null;
-  return {
-    name: texto(v.name, 60),
-    email: texto(v.email, 120),
-    eps: texto(v.eps, 40),
-    cal: v.cal === true,
-  };
 }
 
 /** Últimos mensajes del chat, para que la IA entienda la conversación. */
@@ -53,7 +41,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "Escribe un mensaje" }, { status: 400 });
   }
 
-  const perfil = leerPerfil(body.profile);
   const respuesta = reply({
     text: mensaje,
     mode: typeof body.mode === "string" ? body.mode : null,
@@ -66,7 +53,6 @@ export async function POST(request: Request) {
     const textoIA = await responderConIA([...leerHistorial(body.historial), { role: "user", content: mensaje }], {
       deporte: typeof ctx.sportLabel === "string" ? ctx.sportLabel : undefined,
       posicion: typeof ctx.pos === "string" ? ctx.pos : undefined,
-      tieneEps: Boolean(perfil?.eps),
     });
     if (textoIA) {
       // La IA respondió: no queda ningún flujo guiado a medias.

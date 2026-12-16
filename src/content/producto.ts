@@ -4,7 +4,7 @@
 export const producto = {
   nombre: "Sports.AI",
   // Frase del proyecto: ¿Qué es? → ¿Para quién? → ¿Qué soluciona?
-  titulo: "Asistente virtual para deportistas: rutinas, recuperación, citas con tu EPS, calzado y nutrición en un chat",
+  titulo: "Asistente virtual para deportistas: rutinas, recuperación, nutrición y calzado en un chat con IA",
   subtitulo:
     "Para quién es y qué problema le soluciona. En la Capa 1 Claude lo escribe con la información de tu ficha.",
   botonPrincipal: "Pruébalo",

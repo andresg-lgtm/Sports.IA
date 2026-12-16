@@ -1,11 +1,11 @@
 "use client";
 
-// Datos del deportista que no vienen de WorkOS (EPS y Google Calendar).
+// Datos del deportista que no vienen de WorkOS (por ahora, Google Calendar).
 // Se guardan en el navegador, uno por cuenta, hasta que la Capa 3 los lleve a una base de datos.
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 
-export type DatosPerfil = { eps: string; cal: boolean };
+export type DatosPerfil = { cal: boolean };
 
 const EVENTO = "sportsai-perfil";
 const clave = (userId: string) => `sportsai.perfil.${userId}`;
@@ -19,7 +19,7 @@ function suscribir(aviso: () => void) {
   };
 }
 
-/** undefined = todavía cargando; null = la cuenta aún no completó su perfil. La EPS es opcional ("" = sin EPS). */
+/** undefined = todavía cargando; null = la cuenta aún no completó su perfil. */
 export function useDatosPerfil(userId: string | null): DatosPerfil | null | undefined {
   const leer = useCallback(() => {
     if (!userId) return null;
@@ -35,7 +35,7 @@ export function useDatosPerfil(userId: string | null): DatosPerfil | null | unde
     if (!texto) return null;
     try {
       const d = JSON.parse(texto) as Partial<DatosPerfil>;
-      return typeof d.eps === "string" ? { eps: d.eps, cal: d.cal === true } : null;
+      return typeof d === "object" && d !== null ? { cal: d.cal === true } : null;
     } catch {
       return null;
     }
