@@ -23,7 +23,14 @@ type Respuesta = {
   chips: string[];
 };
 
-const SUGERENCIAS = ["Arma mi rutina para ganar velocidad", "¿Qué como antes de un partido?", "¿Qué guayos me sirven?", "¿Cómo sé si tengo pie plano?"];
+// Pestañas de arriba: cada una trae preguntas recomendadas que se le envían a la IA.
+const TEMAS = [
+  { id: "para-ti", nombre: "Para ti", preguntas: ["Arma mi rutina para ganar velocidad", "¿Qué como antes de un partido?", "¿Qué guayos me sirven?", "¿Cómo sé si tengo pie plano?"] },
+  { id: "rutinas", nombre: "Rutinas", preguntas: ["Arma mi rutina para ganar velocidad", "Dame una rutina de fuerza sin gimnasio", "¿Cómo caliento bien en 10 minutos?", "Plan de resistencia para 4 semanas"] },
+  { id: "recuperacion", nombre: "Recuperación", preguntas: ["¿Qué estiramientos hago después de entrenar?", "¿Cuánto debo dormir para rendir mejor?", "Me duelen las piernas al otro día, ¿qué hago?", "¿Cuántos días de descanso necesito a la semana?"] },
+  { id: "nutricion", nombre: "Nutrición", preguntas: ["¿Qué como antes de un partido?", "¿Qué como después de entrenar?", "¿Cuánta agua debo tomar al día?", "Dame ideas de meriendas saludables"] },
+  { id: "calzado", nombre: "Calzado", preguntas: ["¿Qué guayos me sirven?", "¿Cómo sé si tengo pie plano?", "¿Cada cuánto cambio mis tenis de correr?", "¿Cómo evito las ampollas en los pies?"] },
+];
 
 export default function SportsApp() {
   const { user, loading } = useAuth();
@@ -37,6 +44,8 @@ export default function SportsApp() {
   const [entrada, setEntrada] = useState("");
   const [escribiendo, setEscribiendo] = useState(false);
   const [chips, setChips] = useState<string[]>([]);
+  const [tema, setTema] = useState(TEMAS[0].id);
+  const temaActual = TEMAS.find((t) => t.id === tema) ?? TEMAS[0];
   const [modo, setModo] = useState<string | null>(null);
   const [etapa, setEtapa] = useState<string | null>(null);
   const [ctx, setCtx] = useState<Record<string, unknown>>({});
@@ -174,6 +183,24 @@ export default function SportsApp() {
               </div>
             </header>
 
+            <nav className={s.tabs} aria-label="Temas recomendados">
+              {TEMAS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`${s.tab} ${t.id === tema ? s.tabOn : ""}`}
+                  aria-pressed={t.id === tema}
+                  onClick={() => {
+                    setTema(t.id);
+                    // Con el chat empezado, las recomendaciones salen encima de la caja de texto.
+                    if (mensajes.length > 0) setChips(t.preguntas);
+                  }}
+                >
+                  {t.nombre}
+                </button>
+              ))}
+            </nav>
+
             <div className={s.list} ref={listaRef} aria-live="polite">
               {mensajes.length === 0 && !escribiendo && (
                 <div className={s.empty}>
@@ -181,8 +208,9 @@ export default function SportsApp() {
                     <h1>¿En qué te ayudo hoy, {saludo}?</h1>
                     <p className={s.muted}>Habla conmigo como con tu entrenador: pregúntame lo que quieras de deporte.</p>
                   </div>
+                  <p className={s.sugTitle}>Recomendado · {temaActual.nombre}</p>
                   <div className={s.sugGrid}>
-                    {SUGERENCIAS.map((x) => (
+                    {temaActual.preguntas.map((x) => (
                       <button key={x} type="button" className={s.sug} onClick={() => enviar(x)}>
                         {x}
                       </button>

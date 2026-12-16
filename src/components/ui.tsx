@@ -32,6 +32,7 @@ export const s = {
   tabs: "sa-tabs",
   tab: "sa-tab",
   tabOn: "sa-tabOn",
+  sugTitle: "sa-sugTitle",
   list: "sa-list",
   empty: "sa-empty",
   emptyHead: "sa-emptyHead",

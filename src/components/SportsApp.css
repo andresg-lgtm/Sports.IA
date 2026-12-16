@@ -326,6 +326,13 @@
   font-weight: 700;
 }
 
+.sa-sugTitle {
+  margin: 0 0 -8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3fd0ff;
+}
+
 .sa-sugGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -621,6 +628,9 @@ a.sa-secondary {
   }
   .sa-sugGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sa-tabs {
+    justify-content: center;
   }
   /* El chat queda centrado y a un ancho cómodo para leer. */
   .sa-list,
