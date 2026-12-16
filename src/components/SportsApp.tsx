@@ -84,7 +84,7 @@ export default function SportsApp() {
         fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: t, mode: modo, stage: etapa, ctx, profile: perfil }),
+          body: JSON.stringify({ text: t, mode: modo, stage: etapa, ctx, profile: perfil, historial: mensajes.slice(-10).map((m) => ({ role: m.role, text: m.text })) }),
         }),
         new Promise((r) => setTimeout(r, 600)),
       ]);

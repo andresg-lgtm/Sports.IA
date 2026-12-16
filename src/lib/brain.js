@@ -188,6 +188,10 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
     return null;
   }
 
+  esSiONo(t) {
+    return /(^si\b|^sí|dale|claro|de una|^ok|listo|agrega|agenda|hagale|por favor|perfecto|busca|^no\b|nah|despues|luego|ahora no)/.test(t);
+  }
+
   isPost(t) {
     const food = /\b(comer|comida|comidas|desayun\w*|almorz\w*|tomar|tomo|beber|bebo|hidrat\w*)\b/.test(t) || /\bque como\b/.test(t);
     return !food && this.K.has(t, ['despues del partido', 'despues de un partido', 'despues del juego', 'despues de jugar', 'despues de competir', 'despues de la competencia', 'despues del entreno', 'despues de un entreno', 'despues de entrenar', 'despues del entrenamiento', 'post partido', 'postpartido', 'descarga', 'bajar carga', 'bajar las carga', 'piernas cargadas', 'cargado', 'cargada', 'recuperarme del partido', 'regenerativ']);
@@ -212,7 +216,9 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
     const sp = SPORTS.find((x) => has(t, x.w));
     if (sp) { c.spKey = sp.k; c.sportLabel = sp.label; c.pos = POSITIONS[sp.k] ? findIn(t, POSITIONS[sp.k]) : null; return true; }
     const guess = raw.split(/[,.;]| y | soy | de /)[0].trim();
-    if (guess && guess.length < 30) { c.spKey = null; c.sportLabel = guess; c.pos = null; return true; }
+    // No adivinar un deporte si en realidad está diciendo lo que quiere mejorar.
+    const pareceDeseo = /^(quiero|necesito|me falta|mas |más |mejorar|no se|no sé)/i.test(guess) || this.K.FOCUS.some((f) => has(t, f[2]));
+    if (guess && guess.length < 30 && !pareceDeseo) { c.spKey = null; c.sportLabel = guess; c.pos = null; return true; }
     return false;
   }
 
@@ -295,13 +301,16 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
   }
 
   handle(mode, stage, raw, c) {
-    const { norm, has, INJ, SPECIALISTS, MEALS, findIn } = this.K;
+    const { norm, has, INJ, SPECIALISTS, MEALS, FOCUS, findIn } = this.K;
     const t = norm(raw);
     const yes = /(^si\b|^sí|dale|claro|de una|^ok|listo|agrega|hagale|por favor|perfecto|busca)/.test(t);
     const no = /^(no\b|nah|despues|luego|ahora no)/.test(t);
     if (mode === 'ent') {
       if (stage === 'sport') {
-        if (!this.parseSport(raw, c)) return { text: 'No te entendí bien. ¿Qué deporte practicas? Por ejemplo: fútbol, soy delantero.', mode, stage };
+        if (!this.parseSport(raw, c)) {
+          if (FOCUS.some((f) => has(t, f[2]))) { c.needTxt = raw; return { text: '¡Anotado, trabajamos eso! Ahora dime, ¿qué deporte practicas y en qué posición?', mode, stage }; }
+          return { text: 'No te entendí bien. ¿Qué deporte practicas? Por ejemplo: fútbol, soy delantero.', mode, stage };
+        }
         if (c.needTxt) return { text: this.routine(c, c.needTxt), mode, stage: 'cal' };
         return { text: '¡Buenísimo, ' + this.who(c) + '! Cuéntame, ¿qué sientes que te falta para destacar? Puede ser velocidad, fuerza, salto, resistencia… o dímelo con tus palabras.', mode, stage: 'need' };
       }
@@ -386,32 +395,38 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
       if (triv) {
         const p = s.mode ? this.pending(s.mode, s.stage) : '';
         const idle = (fq ? ['¿Qué como antes y durante el entreno?', '¿Qué como después de entrenar?', '¿Cómo caliento bien?', 'Arma mi rutina'] : ['Otra pregunta de deporte', 'Arma mi rutina']).filter((x) => norm(x).replace(/[¿?]/g, '').trim() !== t.replace(/[¿?]/g, '').trim()).slice(0, 3);
-        r = { text: triv + (p ? '\n\nY volviendo a lo tuyo: ' + p : ''), mode: s.mode, stage: s.stage, chips: s.mode ? this.stageChips(s.mode, s.stage) : idle };
+        r = { text: triv + (p ? '\n\nY volviendo a lo tuyo: ' + p : ''), mode: s.mode, stage: s.stage, chips: s.mode ? this.stageChips(s.mode, s.stage) : idle, libre: !s.mode };
+      } else if (s.mode && ['cal', 'postcal', 'offer'].includes(s.stage) && !this.esSiONo(t)) {
+        // Le preguntamos sí o no y pidió otra cosa: atendemos lo nuevo.
+        return new Brain(Object.assign({}, s, { mode: null, stage: null, ctx: c })).respond(raw);
       } else if (s.mode) {
         r = this.handle(s.mode, s.stage, raw, c);
       } else if (/^(hola|buenas|hey|que mas|quiubo|ola)/.test(t)) {
-        r = { text: '¡Hola! ¿Cómo vas? Cuéntame en qué te ayudo: te armo una rutina, te acompaño si estás lesionado, te busco cita, te recomiendo calzado o comida… o pregúntame lo que quieras de deporte.' };
+        r = { libre: true, text: '¡Hola! ¿Cómo vas? Cuéntame en qué te ayudo: te armo una rutina, te acompaño si estás lesionado, te busco cita, te recomiendo calzado o comida… o pregúntame lo que quieras de deporte.' };
       } else if (has(t, ['gracias'])) {
-        r = { text: '¡Con mucho gusto! Aquí estoy cuando me necesites.' };
+        r = { libre: true, text: '¡Con mucho gusto! Aquí estoy cuando me necesites.' };
       } else if (t === 'otra pregunta de deporte') {
         r = this.start('triv', '', c);
       } else {
         const I = [['ent', ['rutina', 'entren', 'mejorar', 'ejercicio', 'gimnasio', 'velocidad', 'fuerza']], ['rec', ['lesion', 'duele', 'dolor', 'torci', 'esguince', 'recuper']], ['cit', ['cita', 'medico', 'doctor', 'deportolog', 'fisio', 'especialista', 'agendame']], ['shoe', ['guayo', 'zapato', 'calzado', 'zapatilla', 'botas', 'tenis me']], ['nut', ['comer', 'comida', 'nutri', 'dieta', 'desayun', 'alimenta', 'como antes']]];
         const hit = I.find((x) => has(t, x[1]));
-        r = hit ? this.start(hit[0], raw, c) : { text: 'Mmm, esa no la tengo clara en este prototipo. En la app real la buscaría al momento. Mientras tanto, puedo armarte rutinas, resolver dudas del entreno (qué comer antes, durante y después, hidratación, calentamiento, descanso), ayudarte si estás lesionado, agendar citas, recomendarte calzado y responder preguntas de mundiales, Champions, Copa América, NBA o ciclismo.', chips: ['¿Qué como antes y durante el entreno?', '¿Quién ganó el Mundial 2002?', 'Arma mi rutina'] };
+        // Las preguntas abiertas ("¿cómo mejoro…?") van a la IA; los pedidos concretos abren su flujo guiado.
+        const pregunta = /[?¿]/.test(raw) || /^(como|que|cual|cuales|cuanto|cuantos|cuantas|por que|para que|quien|donde|cuando|es bueno|es malo|sirve|puedo|debo|se puede)\b/.test(t);
+        const pedido = has(t, ['rutina', 'arma', 'cita', 'agend', 'guayo', 'zapat', 'calzado', 'tenis para', 'me duele', 'me lesione', 'me torci', 'plan de comida']);
+        r = hit ? Object.assign(this.start(hit[0], raw, c), pregunta && !pedido ? { libre: true } : {}) : { libre: true, text: 'Mmm, esa no la tengo clara en este prototipo. En la app real la buscaría al momento. Mientras tanto, puedo armarte rutinas, resolver dudas del entreno (qué comer antes, durante y después, hidratación, calentamiento, descanso), ayudarte si estás lesionado, agendar citas, recomendarte calzado y responder preguntas de mundiales, Champions, Copa América, NBA o ciclismo.', chips: ['¿Qué como antes y durante el entreno?', '¿Quién ganó el Mundial 2002?', 'Arma mi rutina'] };
       }
     }
     const mode = r.mode === undefined ? s.mode : r.mode;
     const stage = r.stage === undefined ? s.stage : r.stage;
     const chips = r.chips || (mode ? this.stageChips(mode, stage) : []);
-    return { msg: { role: 'bot', text: r.text, links: r.links || [], img: r.img || null }, mode, stage, ctx: c, chips };
+    return { msg: { role: 'bot', text: r.text, links: r.links || [], img: r.img || null }, mode, stage, ctx: c, chips, libre: r.libre === true };
   }
 }
 
 /**
  * Responde un mensaje del deportista.
  * @param {{ text: string, mode: string | null, stage: string | null, ctx: Record<string, unknown>, profile: { name: string, email: string, eps: string, cal: boolean } | null }} input
- * @returns {{ msg: { role: 'bot', text: string, links: { label: string, url: string }[], img: { src: string, alt: string, credito: string, fuente: string } | null }, mode: string | null, stage: string | null, ctx: Record<string, unknown>, chips: string[] }}
+ * @returns {{ msg: { role: 'bot', text: string, links: { label: string, url: string }[], img: { src: string, alt: string, credito: string, fuente: string } | null }, mode: string | null, stage: string | null, ctx: Record<string, unknown>, chips: string[], libre: boolean }}
  */
 export function reply(input) {
   const brain = new Brain({ mode: input.mode, stage: input.stage, ctx: input.ctx || {}, profile: input.profile || null });
