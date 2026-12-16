@@ -108,7 +108,7 @@ export default function SportsApp() {
         {pantalla === "bienvenida" && (
           <div className={s.welcome}>
             <div className={s.regHead}>
-              <Logo size={88} />
+              <Logo size={128} />
               <h1>
                 Bienvenido a <span className={s.brand}>Sports</span>
                 <span className={s.accent}>.AI</span>
@@ -135,7 +135,7 @@ export default function SportsApp() {
         {pantalla === "perfil" && user && (
           <div className={s.reg}>
             <div className={s.regHead}>
-              <Logo size={64} />
+              <Logo size={88} />
               <h1>¡Hola, {nombre.split(" ")[0]}!</h1>
               <p>Completa tu perfil. Tu EPS es opcional: así te oriento mejor cuando necesites un médico.</p>
             </div>
@@ -151,7 +151,7 @@ export default function SportsApp() {
           <>
             <header className={s.header}>
               <div className={s.logoRow}>
-                <Logo size={32} />
+                <Logo size={36} />
                 <span className={s.brand}>
                   Sports<span className={s.accent}>.AI</span>
                 </span>
