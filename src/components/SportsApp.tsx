@@ -1,20 +1,23 @@
 "use client";
 
-// Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (EPS y calendario) y chat con pestañas.
-// El chat le pregunta al servidor qué responder en /api/chat.
+// Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (EPS opcional y calendario) y chat con pestañas.
+// El chat le pregunta al servidor qué responder en /api/chat, y puede leer las respuestas en voz alta.
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { Logo, s } from "./ui";
 import PerfilForm from "./PerfilForm";
 import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
+import { callar, escuchar, hablar, usePuedeEscuchar, usePuedeHablar } from "@/lib/voz";
 
 type Perfil = { name: string; email: string; eps: string; cal: boolean };
 type Enlace = { label: string; url: string };
-type Mensaje = { role: "user" | "bot"; text: string; links?: Enlace[] };
+type Foto = { src: string; alt: string; credito: string; fuente: string };
+type Mensaje = { role: "user" | "bot"; text: string; links?: Enlace[]; img?: Foto | null };
 type Respuesta = {
-  msg: { role: "bot"; text: string; links: Enlace[] };
+  msg: { role: "bot"; text: string; links: Enlace[]; img: Foto | null };
   mode: string | null;
   stage: string | null;
   ctx: Record<string, unknown>;
@@ -48,6 +51,18 @@ export default function SportsApp() {
   const [ctx, setCtx] = useState<Record<string, unknown>>({});
   const listaRef = useRef<HTMLDivElement>(null);
 
+  // Voz: leer respuestas en voz alta y dictar con el micrófono.
+  const puedeHablar = usePuedeHablar();
+  const puedeEscuchar = usePuedeEscuchar();
+  const [vozAuto, setVozAuto] = useState(false);
+  const [hablando, setHablando] = useState<number | null>(null);
+  const [escuchando, setEscuchando] = useState(false);
+  const detenerMic = useRef<(() => void) | null>(null);
+
+  // Sin EPS no se muestran las citas médicas.
+  const tieneEps = Boolean(perfil?.eps);
+  const pestanas = TABS.filter(([, key]) => key !== "cit" || tieneEps);
+
   useEffect(() => {
     const el = listaRef.current;
     if (el) el.scrollTop = el.scrollHeight;
@@ -57,7 +72,44 @@ export default function SportsApp() {
   const cargando = loading || (user && datos === undefined);
   const pantalla = cargando ? "cargando" : user ? (datos ? "chat" : "perfil") : invitado ? "chat" : "bienvenida";
 
+  function leer(i: number, texto: string) {
+    if (hablando === i) {
+      callar();
+      setHablando(null);
+      return;
+    }
+    setHablando(i);
+    hablar(texto, () => setHablando((h) => (h === i ? null : h)));
+  }
+
+  function cambiarVozAuto() {
+    if (vozAuto) {
+      callar();
+      setHablando(null);
+    }
+    setVozAuto(!vozAuto);
+  }
+
+  function usarMicrofono() {
+    if (escuchando) {
+      detenerMic.current?.();
+      return;
+    }
+    callar();
+    setHablando(null);
+    setEscuchando(true);
+    detenerMic.current = escuchar(
+      (texto) => enviar(texto),
+      () => {
+        setEscuchando(false);
+        detenerMic.current = null;
+      },
+    );
+  }
+
   function nuevoChat() {
+    callar();
+    setHablando(null);
     setMensajes([]);
     setEntrada("");
     setChips([]);
@@ -84,7 +136,9 @@ export default function SportsApp() {
       ]);
       if (!res.ok) throw new Error("respuesta no válida");
       const r = (await res.json()) as Respuesta;
-      setMensajes((m) => [...m, { role: "bot", text: r.msg.text, links: r.msg.links }]);
+      setMensajes((m) => [...m, { role: "bot", text: r.msg.text, links: r.msg.links, img: r.msg.img }]);
+      // La respuesta queda justo después del mensaje del deportista.
+      if (vozAuto) leer(mensajes.length + 1, r.msg.text);
       setModo(r.mode);
       setEtapa(r.stage);
       setCtx(r.ctx);
@@ -143,7 +197,7 @@ export default function SportsApp() {
             <div className={s.regHead}>
               <Logo size={64} />
               <h1>¡Hola, {nombre.split(" ")[0]}!</h1>
-              <p>Completa tu perfil para buscarte médicos de tu EPS y guardar tus rutinas y citas en tu calendario.</p>
+              <p>Completa tu perfil. Tu EPS es opcional: con ella te busco médicos de tu seguro. También puedes guardar tus rutinas en tu calendario.</p>
             </div>
             <div className={s.accountRow}>
               <span>Tu cuenta</span>
@@ -163,6 +217,14 @@ export default function SportsApp() {
                 </span>
               </div>
               <div className={s.logoRow}>
+                {puedeHablar && (
+                  <button type="button" className={`${s.iconBtn} ${vozAuto ? s.speakOn : ""}`} onClick={cambiarVozAuto} aria-pressed={vozAuto} aria-label={vozAuto ? "Dejar de leer las respuestas en voz alta" : "Leer las respuestas en voz alta"} title={vozAuto ? "Voz activada" : "Activar voz"}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M11 5 6 9H2v6h4l5 4z" />
+                      {vozAuto ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="m22 9-6 6M16 9l6 6" />}
+                    </svg>
+                  </button>
+                )}
                 <button type="button" className={s.iconBtn} onClick={nuevoChat} aria-label="Nuevo chat">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
@@ -181,7 +243,7 @@ export default function SportsApp() {
             </header>
 
             <nav className={s.tabs} aria-label="Secciones">
-              {TABS.map(([label, key]) => (
+              {pestanas.map(([label, key]) => (
                 <button key={key} type="button" className={`${s.tab} ${modo === key ? s.tabOn : ""}`} onClick={() => enviar(label)}>
                   {label}
                 </button>
@@ -217,6 +279,17 @@ export default function SportsApp() {
                     </div>
                     <div className={s.botBody}>
                       <div className={s.botText}>{m.text}</div>
+                      {m.img && (
+                        <figure className={s.photo}>
+                          <Image className={s.photoImg} src={m.img.src} alt={m.img.alt} width={640} height={480} sizes="(max-width: 480px) 80vw, 360px" />
+                          <figcaption className={s.photoCap}>
+                            Foto de referencia: {m.img.alt}.{" "}
+                            <a href={m.img.fuente} target="_blank" rel="noopener noreferrer">
+                              {m.img.credito}
+                            </a>
+                          </figcaption>
+                        </figure>
+                      )}
                       {m.links && m.links.length > 0 && (
                         <div className={s.links}>
                           {m.links.map((l) => (
@@ -224,6 +297,13 @@ export default function SportsApp() {
                               {l.label} ↗
                             </a>
                           ))}
+                        </div>
+                      )}
+                      {puedeHablar && (
+                        <div className={s.msgTools}>
+                          <button type="button" className={`${s.speak} ${hablando === i ? s.speakOn : ""}`} onClick={() => leer(i, m.text)} aria-pressed={hablando === i}>
+                            {hablando === i ? "■ Detener" : "🔊 Escuchar"}
+                          </button>
                         </div>
                       )}
                     </div>
@@ -266,6 +346,14 @@ export default function SportsApp() {
                 placeholder="Escribe tu mensaje…"
                 maxLength={500}
               />
+              {puedeEscuchar && (
+                <button type="button" className={`${s.mic} ${escuchando ? s.micOn : ""}`} onClick={usarMicrofono} disabled={escribiendo} aria-pressed={escuchando} aria-label={escuchando ? "Dejar de escuchar" : "Hablar con el micrófono"}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                  </svg>
+                </button>
+              )}
               <button type="button" className={s.send} onClick={() => enviar(entrada)} disabled={escribiendo} aria-label="Enviar mensaje">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 19V5M6 11l6-6 6 6" />

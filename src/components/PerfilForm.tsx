@@ -20,11 +20,12 @@ export default function PerfilForm({ inicial, textoBoton, alGuardar }: Props) {
     <>
       <div className={s.field}>
         <span className={s.label} id="eps-label">
-          Tu EPS o seguro médico
+          Tu EPS o seguro médico <span className={s.optional}>(opcional)</span>
         </span>
+        <p className={s.hint}>Con tu EPS te busco citas médicas. Si no la pones, la pestaña de citas no aparece.</p>
         <div className={s.epsGrid} role="radiogroup" aria-labelledby="eps-label">
           {EPS.map((e) => (
-            <button key={e} type="button" role="radio" aria-checked={eps === e} className={`${s.eps} ${eps === e ? s.epsOn : ""}`} onClick={() => setEps(e)}>
+            <button key={e} type="button" role="radio" aria-checked={eps === e} className={`${s.eps} ${eps === e ? s.epsOn : ""}`} onClick={() => setEps(eps === e ? "" : e)}>
               {e}
             </button>
           ))}
@@ -45,7 +46,7 @@ export default function PerfilForm({ inicial, textoBoton, alGuardar }: Props) {
         </button>
       </div>
 
-      <button type="button" className={s.cta} disabled={!eps} onClick={() => alGuardar({ eps, cal })}>
+      <button type="button" className={s.cta} onClick={() => alGuardar({ eps, cal })}>
         {textoBoton}
       </button>
     </>

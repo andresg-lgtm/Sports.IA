@@ -27,23 +27,23 @@ const POSITIONS = {
   voley: [['Colocador', ['colocador', 'armador']], ['Líbero', ['libero']], ['Central', ['central']], ['Atacante', ['atacante', 'opuesto', 'punta', 'rematador']]]
 };
 const SPEC = {
-  futbol: { Delantero: [['Definición frente al arco', '4 series × 8 remates con ambas piernas'], ['Desmarque y arranque al espacio', '6 × 15 m']], Volante: [['Rondos de pase', '4 × 3 min a uno o dos toques'], ['Conducción con cambio de ritmo', '6 × 30 m']], Defensa: [['Duelos 1 contra 1', '6 × 30 s'], ['Juego aéreo', '3 × 8 saltos de cabeceo']], Portero: [['Reflejos y blocaje', '4 × 10 balones'], ['Desplazamiento lateral y estirada', '4 × 6 por lado']], _: [['Conducción y pase', '4 × 3 min'], ['Remate a portería', '3 × 8']] },
-  basket: { Base: [['Manejo con dos balones', '4 × 45 s'], ['Penetración y pase', '6 por lado']], Escolta: [['Tiro tras bote', '5 × 10 lanzamientos'], ['Salidas de bloqueo', '6 repeticiones']], Alero: [['Tiro de media distancia', '5 × 10'], ['Entrada a canasta por ambos lados', '4 × 6']], 'Pívot': [['Movimientos de poste bajo', '4 × 8'], ['Rebote ofensivo y defensivo', '4 × 10 saltos']], _: [['Tiro libre', '5 × 10'], ['Bandejas', '4 × 8']] },
-  atletismo: { Velocista: [['Salidas de tacos', '6 × 20 m'], ['Técnica de carrera (A, B, C)', '3 × 20 m cada una']], Fondista: [['Rodaje continuo', '35 minutos a ritmo suave'], ['Cambios de ritmo', '6 × 2 min']], Saltador: [['Carrera de impulso', '6 repeticiones'], ['Batida y técnica de vuelo', '5 × 4 saltos']], Lanzador: [['Técnica de lanzamiento', '5 × 6'], ['Lanzamiento de balón medicinal', '4 × 8']], _: [['Técnica de carrera', '3 × 20 m'], ['Progresivos', '4 × 80 m']] },
-  voley: { Colocador: [['Colocación a distintas zonas', '5 × 10'], ['Desplazamiento a la red', '6 × 20 s']], Atacante: [['Remate con aproximación', '5 × 6'], ['Saltos de bloqueo', '4 × 8']], Central: [['Bloqueo y desplazamiento', '4 × 8'], ['Ataque rápido', '5 × 6']], 'Líbero': [['Recepción de saque', '5 × 10'], ['Defensa con caídas', '4 × 6']], _: [['Recepción y pase', '5 × 10'], ['Saque', '4 × 10']] },
-  natacion: { _: [['Técnica de brazada', '8 × 50 m suave'], ['Series de ritmo', '6 × 100 m · pausa 30 s']] },
-  ciclismo: { _: [['Rodaje de base', '60 minutos en zona suave'], ['Intervalos en subida', '5 × 3 min']] },
-  tenis: { _: [['Golpes de fondo', '4 × 3 min de drive y revés'], ['Saque', '4 × 10 por lado']] },
-  _: { _: [['Técnica de tu deporte', '20 minutos de trabajo específico'], ['Gesto deportivo principal', '4 × 10 con tu entrenador']] }
+  futbol: { Delantero: [['Definición frente al arco', '4 series × 8 remates con ambas piernas'], ['Desmarque y arranque al espacio', '3 series × 6 arranques de 15 m']], Volante: [['Rondos de pase', '4 series × 3 min, a uno o dos toques'], ['Conducción con cambio de ritmo', '3 series × 6 repeticiones de 30 m']], Defensa: [['Duelos 1 contra 1', '3 series × 6 duelos de 30 s'], ['Juego aéreo', '3 series × 8 saltos de cabeceo']], Portero: [['Reflejos y blocaje', '4 series × 10 balones'], ['Desplazamiento lateral y estirada', '4 series × 6 repeticiones por lado']], _: [['Conducción y pase', '4 series × 3 min'], ['Remate a portería', '3 series × 8 remates']] },
+  basket: { Base: [['Manejo con dos balones', '4 series × 45 s'], ['Penetración y pase', '3 series × 6 repeticiones por lado']], Escolta: [['Tiro tras bote', '5 series × 10 lanzamientos'], ['Salidas de bloqueo', '3 series × 6 repeticiones']], Alero: [['Tiro de media distancia', '5 series × 10 tiros'], ['Entrada a canasta por ambos lados', '4 series × 6 entradas']], 'Pívot': [['Movimientos de poste bajo', '4 series × 8 repeticiones'], ['Rebote ofensivo y defensivo', '4 series × 10 saltos']], _: [['Tiro libre', '5 series × 10 tiros'], ['Bandejas', '4 series × 8 bandejas']] },
+  atletismo: { Velocista: [['Salidas de tacos', '3 series × 4 salidas de 20 m'], ['Técnica de carrera (A, B, C)', '3 series × 20 m de cada ejercicio']], Fondista: [['Rodaje continuo', '1 serie × 35 minutos a ritmo suave'], ['Cambios de ritmo', '2 series × 3 repeticiones de 2 min']], Saltador: [['Carrera de impulso', '3 series × 2 carreras'], ['Batida y técnica de vuelo', '5 series × 4 saltos']], Lanzador: [['Técnica de lanzamiento', '5 series × 6 lanzamientos'], ['Lanzamiento de balón medicinal', '4 series × 8 lanzamientos']], _: [['Técnica de carrera', '3 series × 20 m'], ['Progresivos', '1 serie × 4 repeticiones de 80 m']] },
+  voley: { Colocador: [['Colocación a distintas zonas', '5 series × 10 colocaciones'], ['Desplazamiento a la red', '3 series × 6 repeticiones de 20 s']], Atacante: [['Remate con aproximación', '5 series × 6 remates'], ['Saltos de bloqueo', '4 series × 8 saltos']], Central: [['Bloqueo y desplazamiento', '4 series × 8 repeticiones'], ['Ataque rápido', '5 series × 6 ataques']], 'Líbero': [['Recepción de saque', '5 series × 10 recepciones'], ['Defensa con caídas', '4 series × 6 repeticiones']], _: [['Recepción y pase', '5 series × 10 repeticiones'], ['Saque', '4 series × 10 saques']] },
+  natacion: { _: [['Técnica de brazada', '2 series × 4 repeticiones de 50 m suave'], ['Series de ritmo', '2 series × 3 repeticiones de 100 m · pausa 30 s']] },
+  ciclismo: { _: [['Rodaje de base', '1 serie × 60 minutos en zona suave'], ['Intervalos en subida', '5 series × 3 min']] },
+  tenis: { _: [['Golpes de fondo', '4 series × 3 min de drive y revés'], ['Saque', '4 series × 10 saques por lado']] },
+  _: { _: [['Técnica de tu deporte', '4 series × 5 min de trabajo específico'], ['Gesto deportivo principal', '4 series × 10 repeticiones con tu entrenador']] }
 };
 const FOCUS = [
-  ['velocidad', 'Velocidad', ['velocidad', 'rapido', 'rapidez', 'sprint', 'arranque', 'explosiv', 'lento'], [['Sprints de 30 m', '6 repeticiones · pausa 90 s'], ['Arranques desde parado', '5 × 10 m']]],
-  ['fuerza', 'Fuerza', ['fuerza', 'fuerte', 'choque', 'potencia', 'musculo', 'debil'], [['Sentadilla trasera', '4 × 6 · pausa 2 min'], ['Peso muerto rumano', '3 × 8']]],
-  ['salto', 'Salto', ['salto', 'saltar', 'cabeceo', 'cabeza', 'vertical', 'rebote'], [['Saltos al cajón', '4 × 5'], ['Saltos sobre vallas', '4 × 6']]],
-  ['resistencia', 'Resistencia', ['resistencia', 'cansa', 'aguant', 'cardio', 'aire', 'fisico', 'ahogo'], [['Intervalos de 400 m', '6 repeticiones · pausa 1 min'], ['Fartlek', '15 minutos cambiando el ritmo']]],
-  ['agilidad', 'Agilidad', ['agilidad', 'agil', 'cambio de direccion', 'regate', 'reaccion', 'coordinacion'], [['Escalera de agilidad', '4 series'], ['Conos con cambio de dirección', '6 × 20 m']]],
-  ['tecnica', 'Técnica', ['tecnica', 'control', 'pase', 'tiro', 'definicion', 'punteria', 'precision', 'toque', 'fallo'], [['Repetición del gesto técnico', '4 × 10 con corrección en video'], ['Ejercicio de precisión', '3 × 10']]],
-  ['flex', 'Flexibilidad', ['flexib', 'movilidad', 'elastic', 'estir', 'rigido'], [['Movilidad de cadera y tobillo', '10 minutos'], ['Estiramientos dinámicos', '2 rondas']]]
+  ['velocidad', 'Velocidad', ['velocidad', 'rapido', 'rapidez', 'sprint', 'arranque', 'explosiv', 'lento'], [['Sprints de 30 m', '2 series × 3 sprints · pausa 90 s'], ['Arranques desde parado', '5 series × 2 arranques de 10 m']]],
+  ['fuerza', 'Fuerza', ['fuerza', 'fuerte', 'choque', 'potencia', 'musculo', 'debil'], [['Sentadilla trasera', '4 series × 6 repeticiones · pausa 2 min'], ['Peso muerto rumano', '3 series × 8 repeticiones']]],
+  ['salto', 'Salto', ['salto', 'saltar', 'cabeceo', 'cabeza', 'vertical', 'rebote'], [['Saltos al cajón', '4 series × 5 saltos'], ['Saltos sobre vallas', '4 series × 6 saltos']]],
+  ['resistencia', 'Resistencia', ['resistencia', 'cansa', 'aguant', 'cardio', 'aire', 'fisico', 'ahogo'], [['Intervalos de 400 m', '2 series × 3 repeticiones · pausa 1 min'], ['Fartlek', '3 series × 5 min cambiando el ritmo']]],
+  ['agilidad', 'Agilidad', ['agilidad', 'agil', 'cambio de direccion', 'regate', 'reaccion', 'coordinacion'], [['Escalera de agilidad', '4 series × 4 pasadas'], ['Conos con cambio de dirección', '3 series × 6 repeticiones de 20 m']]],
+  ['tecnica', 'Técnica', ['tecnica', 'control', 'pase', 'tiro', 'definicion', 'punteria', 'precision', 'toque', 'fallo'], [['Repetición del gesto técnico', '4 series × 10 repeticiones, con corrección en video'], ['Ejercicio de precisión', '3 series × 10 repeticiones']]],
+  ['flex', 'Flexibilidad', ['flexib', 'movilidad', 'elastic', 'estir', 'rigido'], [['Movilidad de cadera y tobillo', '2 series × 10 repeticiones por lado'], ['Estiramientos dinámicos', '2 series × 10 repeticiones por ejercicio']]]
 ];
 const INJ = [['Tobillo', ['tobillo']], ['Rodilla', ['rodilla', 'menisco', 'ligamento']], ['Isquiotibiales', ['isquio', 'posterior']], ['Hombro', ['hombro']], ['Espalda', ['espalda', 'lumbar']], ['Pantorrilla', ['pantorrilla', 'gemelo']], ['Cuádriceps', ['cuadriceps', 'muslo']], ['Muñeca', ['muneca', 'mano']], ['Cadera', ['cadera', 'ingle', 'pubalgia']]];
 const SPECIALISTS = [['Fisioterapeuta', ['fisio', 'terapia']], ['Nutricionista', ['nutri', 'dieta', 'comida']], ['Ortopedista', ['ortoped', 'hueso', 'fractura']], ['Psicólogo deportivo', ['psico', 'ansiedad', 'nervios', 'mental']], ['Podólogo', ['podolog', 'pie']]];
@@ -100,6 +100,16 @@ const SHOE_MODELS = {
     [['ASICS', 'Gel-Nimbus', 'Máxima amortiguación para el arco alto.'], ['Hoka', 'Clifton', 'Suela blanda que protege del impacto.'], ['Adidas', 'Ultraboost', 'Espuma suave y cómoda.']]
   ]
 };
+// Fotos con licencia libre (Wikimedia Commons). Son de referencia: muestran el tipo de calzado, no siempre el modelo exacto.
+const SHOE_PHOTOS = {
+  futbol: ['futbol.jpg', 'Guayos de fútbol Adidas Predator', 'Andy Hay', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Football_boots_(3293104040).jpg'],
+  atletismo: ['atletismo.jpg', 'Zapatilla de correr Adidas Adizero Boston', 'SUNSmania41', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Adidas_Adizero_Boston_12_Taipei_Marathon_Collaboration_Edition.jpeg'],
+  basket: ['baloncesto.jpg', 'Tenis de baloncesto Adidas', 'Peachyeung316', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:A_Pair_of_White_Adidas_Basketball_Shoe_Size_46.jpg'],
+  voley: ['voleibol.jpg', 'Tenis de voleibol', 'israelavila', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:AcTiger_(5087991267).jpg'],
+  tenis: ['tenis.jpg', 'Tenis para cancha ASICS Gel Court', 'Warinhari', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Asics_Gel_Court_Bella_Femme.jpg'],
+  ciclismo: ['ciclismo.jpg', 'Zapatillas de ciclismo Specialized', 'Ludwik o', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Buty_specialized.jpg'],
+  _: ['entreno.jpg', 'Zapatilla de entrenamiento', 'IceCreamForEveryone', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Altra_trail_running_shoe,_Lone_Peak,_side_view.jpg']
+};
 const POS_TIP = {
   Delantero: 'Como delantero, prioriza ligereza y tracción para arrancar: F50 o Mercurial son las más rápidas.', Volante: 'Como volante, busca control de balón y comodidad para 90 minutos: Puma Future o Predator.', Defensa: 'Como defensa, prioriza estabilidad y protección en los choques: Predator o Tiempo.', Portero: 'Como portero, busca estabilidad y buen agarre lateral: Predator te da control en saques y despejes.',
   Base: 'Como base, elige calzado bajo y rápido para cambios de dirección.', Escolta: 'Como escolta, busca agarre y ligereza para salir de bloqueos.', Alero: 'Como alero, equilibra amortiguación y velocidad.', 'Pívot': 'Como pívot, prioriza amortiguación y soporte de tobillo para el rebote.',
@@ -108,7 +118,7 @@ const POS_TIP = {
 };
 const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f ? f[0] : null; };
 
-    return { norm, has, SPORTS, POSITIONS, SPEC, FOCUS, INJ, SPECIALISTS, MEALS, SHOE_MODELS, POS_TIP, findIn };
+    return { norm, has, SPORTS, POSITIONS, SPEC, FOCUS, INJ, SPECIALISTS, MEALS, SHOE_MODELS, SHOE_PHOTOS, POS_TIP, findIn };
   }
 
   trivia(t) {
@@ -216,7 +226,7 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
     const set = SPEC[c.spKey] || SPEC._;
     const spec = set[c.pos] || set._;
     const fx = foci.length === 1 ? foci[0][3] : [foci[0][3][0], foci[1][3][0]];
-    const items = [['Calentamiento dinámico', '10 minutos de movilidad y activación'], spec[0], spec[1], fx[0], fx[1], ['Vuelta a la calma', 'estiramientos y respiración, 10 minutos']];
+    const items = [['Calentamiento dinámico', '2 series × 10 repeticiones de movilidad y activación'], spec[0], spec[1], fx[0], fx[1], ['Vuelta a la calma', '1 serie × 30 s por músculo, con respiración lenta']];
     const list = items.map((it, i) => (i + 1) + '. ' + it[0] + ': ' + it[1]).join('\n');
     return 'Listo, esta es tu rutina para ' + this.who(c) + ', enfocada en ' + foci.map((f) => f[1].toLowerCase()).join(' y ') + ' (4 sesiones por semana de 50 a 60 minutos):\n\n' + list + '\n\nConsejo: lleva agua y toma sorbos cada 15 a 20 minutos. Si la sesión pasa de una hora, suma bebida con electrolitos y algo fácil como medio banano.\n\n¿Te la agrego a tu Google Calendar?';
   }
@@ -233,10 +243,14 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
       if (SITES[m[0]]) links.push({ label: m[0] + ' ' + m[1], url: SITES[m[0]](encodeURIComponent(m[1])) });
       else links.push({ label: 'Precios ' + (m[0] === 'Chanclas' ? 'chanclas' : m[1]), url: 'https://www.google.com/search?tbm=shop&q=' + q });
     });
-    return { text, links };
+    const PH = this.K.SHOE_PHOTOS[c.spKey] || this.K.SHOE_PHOTOS._;
+    const img = { src: '/calzado/' + PH[0], alt: PH[1], credito: PH[2] + ' · ' + PH[3], fuente: PH[4] };
+    return { text, links, img };
   }
 
   prof() { return this.state.profile || { name: '', email: '', eps: '', cal: true }; }
+  hasEps() { return Boolean(this.prof().eps); }
+  noEps() { return { text: 'Para buscarte citas médicas necesito saber tu EPS. Es opcional: si quieres, toca tu inicial arriba a la derecha y agrégala en Mi cuenta. Mientras tanto te ayudo con tu rutina, recuperación, calzado o comida.', mode: null, stage: null, chips: ['Arma mi rutina', '¿Qué guayos me sirven?'] }; }
   epsName() { const e = this.prof().eps; return !e ? 'tu seguro ([Tu seguro / EPS])' : e === 'Prepagada / otra' ? 'tu seguro' : 'tu EPS ' + e; }
   noCal() { return 'La dejé guardada aquí en el chat, pero todavía no tienes Google Calendar conectado. Toca tu inicial, arriba a la derecha, conéctalo y te la agendo.'; }
 
@@ -269,6 +283,7 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
       if (has(t, ['lesion', 'duele', 'dolor', 'torci', 'esguince', 'golpe'])) return { text: 'Uy, lo siento. Cuéntame qué te pasó y dónde te duele.', mode: 'rec', stage: 'where' };
       return { text: 'Claro. ¿Qué necesitas: recuperarte de una lesión, o bajar las cargas después de un partido o un entreno fuerte?', mode: 'rec', stage: 'type' };
     }
+    if (mode === 'cit' && !this.hasEps()) return this.noEps();
     if (mode === 'cit') return has(t, ['deportolog', 'fisio', 'ortoped', 'nutri']) ? this.handle('cit', 'spec', raw, c) : { text: 'Claro. ¿Con qué especialista necesitas la cita? Puede ser deportólogo, fisioterapeuta, ortopedista o nutricionista.', mode: 'cit', stage: 'spec' };
     if (mode === 'shoe') {
       if (this.K.SPORTS.some((x) => has(t, x.w))) return this.handle('shoe', 'sport', raw, c);
@@ -315,7 +330,7 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
         if (!inj) return { text: '¿En qué parte del cuerpo es? Por ejemplo tobillo, rodilla, isquiotibiales u hombro.', mode, stage };
         c.inj = inj;
         const z = inj.toLowerCase();
-        return { text: 'Entiendo, ' + z + '. Este sería tu plan por fases:\n\n1. Protección: reposo relativo, hielo 15 minutos tres veces al día y compresión.\n2. Movilidad: ejercicios de rango de movimiento sin carga.\n3. Fortalecimiento: bandas elásticas 3 × 15 y equilibrio.\n4. Regreso' + (c.sportLabel ? ' a ' + (c.spKey ? c.sportLabel.toLowerCase() : c.sportLabel) : ' a tu deporte') + ': gestos de tu deporte sin contacto, de menos a más.\n5. Alta: valoración final antes de competir.\n\nAvanza de fase solo si no hay dolor. Mientras te recuperas, hidrátate bien y no dejes de comer proteína.\n\nOjo: esto orienta, pero quien manda es tu médico o fisio. ¿Quieres que te busque una cita con un deportólogo de tu seguro?', mode, stage: 'offer' };
+        return { text: 'Entiendo, ' + z + '. Este sería tu plan por fases:\n\n1. Protección: reposo relativo, hielo 15 minutos tres veces al día y compresión.\n2. Movilidad: ejercicios de rango de movimiento sin carga.\n3. Fortalecimiento: bandas elásticas 3 series × 15 repeticiones, y equilibrio en un pie 3 series × 30 s.\n4. Regreso' + (c.sportLabel ? ' a ' + (c.spKey ? c.sportLabel.toLowerCase() : c.sportLabel) : ' a tu deporte') + ': gestos de tu deporte sin contacto, de menos a más.\n5. Alta: valoración final antes de competir.\n\nAvanza de fase solo si no hay dolor. Mientras te recuperas, hidrátate bien y no dejes de comer proteína.\n\nOjo: esto orienta, pero quien manda es tu médico o fisio.' + (this.hasEps() ? ' ¿Quieres que te busque una cita con un deportólogo de tu seguro?' : ' Si agregas tu EPS en Mi cuenta, también te busco cita con un deportólogo.'), mode: this.hasEps() ? mode : null, stage: this.hasEps() ? 'offer' : null };
       }
       if (stage === 'offer') {
         if (no) return { text: 'Listo. Cuídate mucho y si el dolor aumenta, consulta pronto. Aquí estoy.', mode: null, stage: null };
@@ -323,6 +338,7 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
         return { text: this.slots('Deportólogo'), mode: 'cit', stage: 'pick' };
       }
     }
+    if (mode === 'cit' && !this.hasEps()) return this.noEps();
     if (mode === 'cit') {
       if (stage === 'spec') { c.spec = findIn(t, SPECIALISTS) || 'Deportólogo'; return { text: this.slots(c.spec), mode, stage: 'pick' }; }
       if (stage === 'pick') {
@@ -337,14 +353,14 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
       if (stage === 'sport') {
         if (!this.parseSport(raw, c)) return { text: '¿Qué deporte practicas? Por ejemplo: fútbol, soy volante.', mode, stage };
         const f = footOf(t);
-        if (f !== null) { c.foot = f; const r = this.shoes(c); return { text: r.text, links: r.links, mode: null, stage: null }; }
+        if (f !== null) { c.foot = f; const r = this.shoes(c); return { text: r.text, links: r.links, img: r.img, mode: null, stage: null }; }
         return { text: 'Perfecto, ' + this.who(c) + '. ¿Y cómo es tu pie? Si no sabes: moja la planta, pisa un papel y mira la huella. Si se marca toda la planta es plano; si ves una curva en el medio, neutro; si casi solo se ven el talón y la punta, cavo.', mode, stage: 'foot' };
       }
       if (stage === 'foot') {
         const f = footOf(t);
         if (f === null) return { text: 'Haz la prueba: moja la planta del pie, pisa un papel y mira la huella. Toda la planta marcada es pie plano; una curva en el medio, neutro; casi solo talón y punta, cavo. ¿Cuál te salió?', mode, stage };
         c.foot = f; const r = this.shoes(c);
-        return { text: r.text, links: r.links, mode: null, stage: null };
+        return { text: r.text, links: r.links, img: r.img, mode: null, stage: null };
       }
     }
     if (mode === 'nut') {
@@ -388,14 +404,14 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
     const mode = r.mode === undefined ? s.mode : r.mode;
     const stage = r.stage === undefined ? s.stage : r.stage;
     const chips = r.chips || (mode ? this.stageChips(mode, stage) : []);
-    return { msg: { role: 'bot', text: r.text, links: r.links || [] }, mode, stage, ctx: c, chips };
+    return { msg: { role: 'bot', text: r.text, links: r.links || [], img: r.img || null }, mode, stage, ctx: c, chips };
   }
 }
 
 /**
  * Responde un mensaje del deportista.
  * @param {{ text: string, mode: string | null, stage: string | null, ctx: Record<string, unknown>, profile: { name: string, email: string, eps: string, cal: boolean } | null }} input
- * @returns {{ msg: { role: 'bot', text: string, links: { label: string, url: string }[] }, mode: string | null, stage: string | null, ctx: Record<string, unknown>, chips: string[] }}
+ * @returns {{ msg: { role: 'bot', text: string, links: { label: string, url: string }[], img: { src: string, alt: string, credito: string, fuente: string } | null }, mode: string | null, stage: string | null, ctx: Record<string, unknown>, chips: string[] }}
  */
 export function reply(input) {
   const brain = new Brain({ mode: input.mode, stage: input.stage, ctx: input.ctx || {}, profile: input.profile || null });

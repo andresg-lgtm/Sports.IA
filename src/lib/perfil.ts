@@ -19,7 +19,7 @@ function suscribir(aviso: () => void) {
   };
 }
 
-/** undefined = todavía cargando; null = la cuenta aún no tiene EPS guardada. */
+/** undefined = todavía cargando; null = la cuenta aún no completó su perfil. La EPS es opcional ("" = sin EPS). */
 export function useDatosPerfil(userId: string | null): DatosPerfil | null | undefined {
   const leer = useCallback(() => {
     if (!userId) return null;
@@ -35,7 +35,7 @@ export function useDatosPerfil(userId: string | null): DatosPerfil | null | unde
     if (!texto) return null;
     try {
       const d = JSON.parse(texto) as Partial<DatosPerfil>;
-      return typeof d.eps === "string" && d.eps ? { eps: d.eps, cal: d.cal === true } : null;
+      return typeof d.eps === "string" ? { eps: d.eps, cal: d.cal === true } : null;
     } catch {
       return null;
     }
