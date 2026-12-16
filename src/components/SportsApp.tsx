@@ -1,64 +1,14 @@
 "use client";
 
-// Front de Sports.AI: registro (nombre, correo, EPS, Google Calendar) y chat con pestañas.
+// Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (EPS y calendario) y chat con pestañas.
 // El chat le pregunta al servidor qué responder en /api/chat.
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import "./SportsApp.css";
-
-const s = {
-  page: "sa-page",
-  phone: "sa-phone",
-  footer: "sa-footer",
-  brand: "sa-brand",
-  accent: "sa-accent",
-  reg: "sa-reg",
-  regHead: "sa-regHead",
-  muted: "sa-muted",
-  field: "sa-field",
-  input: "sa-input",
-  composerInput: "sa-composerInput",
-  error: "sa-error",
-  label: "sa-label",
-  epsGrid: "sa-epsGrid",
-  eps: "sa-eps",
-  epsOn: "sa-epsOn",
-  calCard: "sa-calCard",
-  calText: "sa-calText",
-  calTitle: "sa-calTitle",
-  calHint: "sa-calHint",
-  gc: "sa-gc",
-  gcOn: "sa-gcOn",
-  cta: "sa-cta",
-  regFoot: "sa-regFoot",
-  linkBtn: "sa-linkBtn",
-  header: "sa-header",
-  logoRow: "sa-logoRow",
-  iconBtn: "sa-iconBtn",
-  avatar: "sa-avatar",
-  tabs: "sa-tabs",
-  tab: "sa-tab",
-  tabOn: "sa-tabOn",
-  list: "sa-list",
-  empty: "sa-empty",
-  emptyHead: "sa-emptyHead",
-  sugGrid: "sa-sugGrid",
-  sug: "sa-sug",
-  userMsg: "sa-userMsg",
-  botRow: "sa-botRow",
-  botAvatar: "sa-botAvatar",
-  botBody: "sa-botBody",
-  botText: "sa-botText",
-  links: "sa-links",
-  lnk: "sa-lnk",
-  typing: "sa-typing",
-  dot: "sa-dot",
-  chips: "sa-chips",
-  chip: "sa-chip",
-  composer: "sa-composer",
-  send: "sa-send",
-  srOnly: "sa-srOnly",
-};
+import Link from "next/link";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
+import { Logo, s } from "./ui";
+import PerfilForm from "./PerfilForm";
+import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
 
 type Perfil = { name: string; email: string; eps: string; cal: boolean };
 type Enlace = { label: string; url: string };
@@ -71,8 +21,6 @@ type Respuesta = {
   chips: string[];
 };
 
-const CLAVE_PERFIL = "sportsai.perfil";
-const EPS = ["Sura", "Sanitas", "Nueva EPS", "Compensar", "Salud Total", "Famisanar", "Coosalud", "Mutual Ser", "Prepagada / otra"];
 const TABS: [string, string][] = [
   ["Entrenamiento", "ent"],
   ["Recuperación", "rec"],
@@ -82,64 +30,14 @@ const TABS: [string, string][] = [
   ["Preguntas de deporte", "triv"],
 ];
 const SUGERENCIAS = ["¿Qué como antes y durante el entreno?", "Arma mi rutina de velocidad", "¿Quién ganó el Mundial 2002?", "Me duele el tobillo"];
-const FORM_VACIO: Perfil = { name: "", email: "", eps: "", cal: false };
-const EVENTO_PERFIL = "sportsai-perfil";
-
-// El perfil vive en el almacenamiento del navegador para no pedir el registro cada vez.
-function suscribir(aviso: () => void) {
-  window.addEventListener("storage", aviso);
-  window.addEventListener(EVENTO_PERFIL, aviso);
-  return () => {
-    window.removeEventListener("storage", aviso);
-    window.removeEventListener(EVENTO_PERFIL, aviso);
-  };
-}
-function leerGuardado(): string | null {
-  try {
-    return localStorage.getItem(CLAVE_PERFIL);
-  } catch {
-    return null;
-  }
-}
-function parsearPerfil(texto: string | null | undefined): Perfil | null {
-  if (!texto) return null;
-  try {
-    return JSON.parse(texto) as Perfil;
-  } catch {
-    return null;
-  }
-}
-
-const correoValido = (c: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.trim());
-
-function Logo({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Logo de Sports.AI" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="60" cy="60" r="55" stroke="#2F7BFF" strokeWidth="6" />
-      <g stroke="#E8EEF9" strokeWidth="6">
-        <path d="M60 40v22M60 46l-9-11M60 46l9-11M60 62l-8 10 4 10M60 62l8 10-2 10" />
-        <path d="M33 60l-5 16M31 64l-9 5M31 64l7 6M28 76l-8 9-6-2M28 76l8 8-2 10" />
-        <path d="M87 60l3 16M88 64l-8-3M88 64l9 3M90 76l-2 18M90 76l10 6 6-4" />
-      </g>
-      <g fill="#E8EEF9">
-        <circle cx="60" cy="31" r="7" />
-        <circle cx="32" cy="52" r="6" />
-        <circle cx="88" cy="52" r="6" />
-      </g>
-    </svg>
-  );
-}
 
 export default function SportsApp() {
-  // undefined = todavía no sabemos (servidor); null = no hay perfil guardado.
-  const guardado = useSyncExternalStore<string | null | undefined>(suscribir, leerGuardado, () => undefined);
-  const [perfilMemoria, setPerfilMemoria] = useState<Perfil | null>(null);
-  const perfil = useMemo(() => parsearPerfil(guardado) ?? perfilMemoria, [guardado, perfilMemoria]);
-  const listo = guardado !== undefined;
-  const [eleccion, setPantalla] = useState<"auto" | "reg" | "chat">("auto");
-  const pantalla = eleccion === "auto" ? (perfil ? "chat" : "reg") : eleccion;
-  const [form, setForm] = useState<Perfil>(FORM_VACIO);
-  const [correoTocado, setCorreoTocado] = useState(false);
+  const { user, loading } = useAuth();
+  const datos = useDatosPerfil(user?.id ?? null);
+  const [invitado, setInvitado] = useState(false);
+
+  const nombre = user ? [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email.split("@")[0] : "";
+  const perfil: Perfil | null = user && datos ? { name: nombre, email: user.email, eps: datos.eps, cal: datos.cal } : null;
 
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [entrada, setEntrada] = useState("");
@@ -155,27 +53,9 @@ export default function SportsApp() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [mensajes, escribiendo, chips]);
 
-  const editando = perfil !== null;
-  const puedeRegistrar = form.name.trim() !== "" && correoValido(form.email) && form.eps !== "";
-  const cambiar = (k: keyof Perfil, v: string | boolean) => setForm((f) => ({ ...f, [k]: v }));
-
-  function registrar() {
-    const p: Perfil = { name: form.name.trim(), email: form.email.trim(), eps: form.eps, cal: form.cal };
-    setPerfilMemoria(p);
-    try {
-      localStorage.setItem(CLAVE_PERFIL, JSON.stringify(p));
-      window.dispatchEvent(new Event(EVENTO_PERFIL));
-    } catch {
-      // Sin almacenamiento, igual funciona mientras la página esté abierta.
-    }
-    setPantalla("chat");
-  }
-
-  function abrirPerfil() {
-    setForm(perfil ? { ...perfil } : FORM_VACIO);
-    setCorreoTocado(false);
-    setPantalla("reg");
-  }
+  // Qué pantalla mostrar.
+  const cargando = loading || (user && datos === undefined);
+  const pantalla = cargando ? "cargando" : user ? (datos ? "chat" : "perfil") : invitado ? "chat" : "bienvenida";
 
   function nuevoChat() {
     setMensajes([]);
@@ -229,85 +109,51 @@ export default function SportsApp() {
   return (
     <div className={s.page}>
       <div className={s.phone}>
-        {!listo ? null : pantalla === "reg" ? (
+        {pantalla === "cargando" && null}
+
+        {pantalla === "bienvenida" && (
+          <div className={s.welcome}>
+            <div className={s.regHead}>
+              <Logo size={88} />
+              <h1>
+                Bienvenido a <span className={s.brand}>Sports</span>
+                <span className={s.accent}>.AI</span>
+              </h1>
+              <p>Tu asistente de alto rendimiento: rutinas, recuperación, citas con tu EPS, calzado y nutrición en un chat.</p>
+            </div>
+            <a className={s.cta} href="/sign-in">
+              Iniciar sesión
+            </a>
+            <a className={s.secondary} href="/sign-up">
+              Crear cuenta
+            </a>
+            <div className={s.regFoot} style={{ justifyContent: "center" }}>
+              <button type="button" className={s.linkBtn} onClick={() => setInvitado(true)}>
+                Probar sin cuenta
+              </button>
+            </div>
+            <p className={s.muted} style={{ textAlign: "center", fontSize: 12 }}>
+              Entra con tu correo o con Google.
+            </p>
+          </div>
+        )}
+
+        {pantalla === "perfil" && user && (
           <div className={s.reg}>
             <div className={s.regHead}>
               <Logo size={64} />
-              <h1>{editando ? "Tu perfil" : "Crea tu cuenta"}</h1>
-              <p>Así te busco médicos de tu EPS y guardo tus rutinas y citas en tu calendario.</p>
+              <h1>¡Hola, {nombre.split(" ")[0]}!</h1>
+              <p>Completa tu perfil para buscarte médicos de tu EPS y guardar tus rutinas y citas en tu calendario.</p>
             </div>
-
-            <label className={s.field}>
-              Nombre
-              <input className={s.input} value={form.name} onChange={(e) => cambiar("name", e.target.value)} placeholder="¿Cómo te llamas?" autoComplete="name" />
-            </label>
-
-            <label className={s.field}>
-              Correo electrónico
-              <input
-                className={s.input}
-                type="email"
-                value={form.email}
-                onChange={(e) => cambiar("email", e.target.value)}
-                onBlur={() => setCorreoTocado(true)}
-                placeholder="tucorreo@gmail.com"
-                autoComplete="email"
-              />
-            </label>
-            {correoTocado && form.email.trim() !== "" && !correoValido(form.email) && (
-              <div className={s.error} role="alert">
-                Revisa el correo: debe verse como nombre@correo.com
-              </div>
-            )}
-
-            <div className={s.field}>
-              <span className={s.label} id="eps-label">
-                Tu EPS o seguro médico
-              </span>
-              <div className={s.epsGrid} role="radiogroup" aria-labelledby="eps-label">
-                {EPS.map((e) => (
-                  <button
-                    key={e}
-                    type="button"
-                    role="radio"
-                    aria-checked={form.eps === e}
-                    className={`${s.eps} ${form.eps === e ? s.epsOn : ""}`}
-                    onClick={() => cambiar("eps", e)}
-                  >
-                    {e}
-                  </button>
-                ))}
-              </div>
+            <div className={s.accountRow}>
+              <span>Tu cuenta</span>
+              <span>{user.email}</span>
             </div>
-
-            <div className={s.calCard}>
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3FD0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M3 10h18M8 3v4M16 3v4" />
-              </svg>
-              <div className={s.calText}>
-                <div className={s.calTitle}>Google Calendar</div>
-                <div className={s.calHint}>{form.cal ? "Listo: aquí guardo tus rutinas, citas y recordatorios." : "Opcional. Guardo tus rutinas, citas y recordatorios."}</div>
-              </div>
-              <button type="button" className={`${s.gc} ${form.cal ? s.gcOn : ""}`} aria-pressed={form.cal} onClick={() => cambiar("cal", !form.cal)}>
-                {form.cal ? "Conectado ✓" : "Conectar"}
-              </button>
-            </div>
-
-            <button type="button" className={s.cta} disabled={!puedeRegistrar} onClick={registrar}>
-              {editando ? "Guardar cambios" : "Crear cuenta"}
-            </button>
-
-            <div className={s.regFoot}>
-              <span>Tus datos se usan solo para tus citas y tu calendario.</span>
-              {!editando && (
-                <button type="button" className={s.linkBtn} onClick={() => setPantalla("chat")}>
-                  Probar sin cuenta
-                </button>
-              )}
-            </div>
+            <PerfilForm inicial={null} textoBoton="Guardar y entrar" alGuardar={(d) => guardarDatosPerfil(user.id, d)} />
           </div>
-        ) : (
+        )}
+
+        {pantalla === "chat" && (
           <>
             <header className={s.header}>
               <div className={s.logoRow}>
@@ -322,9 +168,15 @@ export default function SportsApp() {
                     <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
                   </svg>
                 </button>
-                <button type="button" className={s.iconBtn} onClick={abrirPerfil} aria-label="Mi perfil: EPS y calendario">
-                  <span className={s.avatar}>{inicial}</span>
-                </button>
+                {user ? (
+                  <Link className={s.iconBtn} href="/mi-cuenta" aria-label="Mi cuenta">
+                    <span className={s.avatar}>{inicial}</span>
+                  </Link>
+                ) : (
+                  <a className={s.iconBtn} href="/sign-in" aria-label="Iniciar sesión">
+                    <span className={s.avatar}>{inicial}</span>
+                  </a>
+                )}
               </div>
             </header>
 

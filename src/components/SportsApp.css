@@ -546,3 +546,78 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Bienvenida, perfil y mi cuenta (Capa 2) */
+a.sa-cta,
+a.sa-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.sa-secondary {
+  min-height: 52px;
+  border: 1px solid #2f7bff;
+  border-radius: 14px;
+  background: transparent;
+  color: #8fe4ff;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sa-welcome {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 40px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sa-account {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sa-accountRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid #23314f;
+  border-radius: 12px;
+  background: #0b1120;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.sa-accountRow span:first-child {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a9b8d6;
+}
+
+.sa-note {
+  font-size: 13px;
+  color: #7be3a8;
+}
+
+.sa-back {
+  align-self: flex-start;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  color: #8fe4ff;
+  font-size: 14px;
+  text-decoration: none;
+}
