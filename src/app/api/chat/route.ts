@@ -1,6 +1,6 @@
 // Back del chat: recibe el mensaje del deportista y devuelve la respuesta de Sports.AI.
-// Las pestañas guiadas (rutina, calzado, citas…) las responde el cerebro escrito a mano;
-// las preguntas libres, la IA de OpenRouter. Si la IA falla, queda la respuesta del cerebro.
+// Casi todo lo responde la IA de OpenRouter. Solo el flujo del pie y el calzado (con fotos) lo responde
+// el cerebro escrito a mano. Si la IA falla, se muestra un aviso para intentar de nuevo.
 import { reply } from "@/lib/brain";
 import { iaDisponible, responderConIA, type Turno } from "@/lib/ia";
 
@@ -59,7 +59,6 @@ export async function POST(request: Request) {
     mode: typeof body.mode === "string" ? body.mode : null,
     stage: typeof body.stage === "string" ? body.stage : null,
     ctx: esObjeto(body.ctx) ? body.ctx : {},
-    profile: perfil,
   });
 
   if (respuesta.libre && iaDisponible()) {
@@ -68,7 +67,6 @@ export async function POST(request: Request) {
       deporte: typeof ctx.sportLabel === "string" ? ctx.sportLabel : undefined,
       posicion: typeof ctx.pos === "string" ? ctx.pos : undefined,
       tieneEps: Boolean(perfil?.eps),
-      tieneCalendario: perfil?.cal === true,
     });
     if (textoIA) {
       // La IA respondió: no queda ningún flujo guiado a medias.

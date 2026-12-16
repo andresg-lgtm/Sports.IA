@@ -22,7 +22,7 @@ export default function PerfilForm({ inicial, textoBoton, alGuardar }: Props) {
         <span className={s.label} id="eps-label">
           Tu EPS o seguro médico <span className={s.optional}>(opcional)</span>
         </span>
-        <p className={s.hint}>Con tu EPS te busco citas médicas. Si no la pones, la pestaña de citas no aparece.</p>
+        <p className={s.hint}>Con tu EPS te oriento mejor cuando necesites un médico.</p>
         <div className={s.epsGrid} role="radiogroup" aria-labelledby="eps-label">
           {EPS.map((e) => (
             <button key={e} type="button" role="radio" aria-checked={eps === e} className={`${s.eps} ${eps === e ? s.epsOn : ""}`} onClick={() => setEps(eps === e ? "" : e)}>
@@ -39,7 +39,7 @@ export default function PerfilForm({ inicial, textoBoton, alGuardar }: Props) {
         </svg>
         <div className={s.calText}>
           <div className={s.calTitle}>Google Calendar</div>
-          <div className={s.calHint}>{cal ? "Listo: aquí guardo tus rutinas, citas y recordatorios." : "Opcional. Guardo tus rutinas, citas y recordatorios."}</div>
+          <div className={s.calHint}>{cal ? "Conectado. Pronto podrás guardar ahí tus rutinas." : "Opcional. Pronto podrás guardar ahí tus rutinas."}</div>
         </div>
         <button type="button" className={`${s.gc} ${cal ? s.gcOn : ""}`} aria-pressed={cal} onClick={() => setCal(!cal)}>
           {cal ? "Conectado ✓" : "Conectar"}

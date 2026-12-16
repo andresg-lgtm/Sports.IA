@@ -1,6 +1,6 @@
 "use client";
 
-// Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (EPS opcional y calendario) y chat con pestañas.
+// Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (EPS opcional y calendario) y chat con IA.
 // El chat le pregunta al servidor qué responder en /api/chat. La voz llega en la Capa 5 (ElevenLabs).
 
 import Image from "next/image";
@@ -23,15 +23,7 @@ type Respuesta = {
   chips: string[];
 };
 
-const TABS: [string, string][] = [
-  ["Entrenamiento", "ent"],
-  ["Recuperación", "rec"],
-  ["Citas médicas", "cit"],
-  ["Calzado", "shoe"],
-  ["Nutrición", "nut"],
-  ["Preguntas de deporte", "triv"],
-];
-const SUGERENCIAS = ["¿Qué como antes y durante el entreno?", "Arma mi rutina de velocidad", "¿Quién ganó el Mundial 2002?", "Me duele el tobillo"];
+const SUGERENCIAS = ["Arma mi rutina para ganar velocidad", "¿Qué como antes de un partido?", "¿Qué guayos me sirven?", "¿Cómo sé si tengo pie plano?"];
 
 export default function SportsApp() {
   const { user, loading } = useAuth();
@@ -49,10 +41,6 @@ export default function SportsApp() {
   const [etapa, setEtapa] = useState<string | null>(null);
   const [ctx, setCtx] = useState<Record<string, unknown>>({});
   const listaRef = useRef<HTMLDivElement>(null);
-
-  // Sin EPS no se muestran las citas médicas.
-  const tieneEps = Boolean(perfil?.eps);
-  const pestanas = TABS.filter(([, key]) => key !== "cit" || tieneEps);
 
   useEffect(() => {
     const el = listaRef.current;
@@ -125,7 +113,7 @@ export default function SportsApp() {
                 Bienvenido a <span className={s.brand}>Sports</span>
                 <span className={s.accent}>.AI</span>
               </h1>
-              <p>Tu asistente de alto rendimiento: rutinas, recuperación, citas con tu EPS, calzado y nutrición en un chat.</p>
+              <p>Tu asistente de alto rendimiento con IA: rutinas, recuperación, nutrición y calzado en un chat.</p>
             </div>
             <a className={s.cta} href="/sign-in">
               Iniciar sesión
@@ -149,7 +137,7 @@ export default function SportsApp() {
             <div className={s.regHead}>
               <Logo size={64} />
               <h1>¡Hola, {nombre.split(" ")[0]}!</h1>
-              <p>Completa tu perfil. Tu EPS es opcional: con ella te busco médicos de tu seguro. También puedes guardar tus rutinas en tu calendario.</p>
+              <p>Completa tu perfil. Tu EPS es opcional: así te oriento mejor cuando necesites un médico.</p>
             </div>
             <div className={s.accountRow}>
               <span>Tu cuenta</span>
@@ -186,20 +174,12 @@ export default function SportsApp() {
               </div>
             </header>
 
-            <nav className={s.tabs} aria-label="Secciones">
-              {pestanas.map(([label, key]) => (
-                <button key={key} type="button" className={`${s.tab} ${modo === key ? s.tabOn : ""}`} onClick={() => enviar(label)}>
-                  {label}
-                </button>
-              ))}
-            </nav>
-
             <div className={s.list} ref={listaRef} aria-live="polite">
               {mensajes.length === 0 && !escribiendo && (
                 <div className={s.empty}>
                   <div className={s.emptyHead}>
                     <h1>¿En qué te ayudo hoy, {saludo}?</h1>
-                    <p className={s.muted}>Habla conmigo como con tu entrenador. Usa las pestañas o pregúntame lo que quieras de deporte.</p>
+                    <p className={s.muted}>Habla conmigo como con tu entrenador: pregúntame lo que quieras de deporte.</p>
                   </div>
                   <div className={s.sugGrid}>
                     {SUGERENCIAS.map((x) => (

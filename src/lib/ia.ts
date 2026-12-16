@@ -31,16 +31,19 @@ Seguridad (no negociable):
 - Si no sabes algo con seguridad (por ejemplo, un resultado muy reciente), dilo en vez de inventar.
 - Si te piden algo que no tiene que ver con deporte o salud deportiva, responde amable en una línea y vuelve al deporte.
 
-Funciones de la app: en las pestañas de arriba pueden armar una rutina, buscar calzado con fotos, ver planes de comida y, si guardaron su EPS, pedir citas médicas. Si te piden agendar algo o una cita, invítalos a usar esa pestaña.`;
+Cosas que debes saber de la app:
+- Tú armas las rutinas, planes de comida y planes de recuperación directamente en el chat.
+- Para calzado o tipo de pie, la app tiene un asistente con fotos: si preguntan qué zapatos o guayos comprar, diles que escriban "¿Qué guayos me sirven?" (o "¿qué tenis me sirven?").
+- En Colombia las EPS son aseguradoras de salud, por ejemplo: Sura, Sanitas, Nueva EPS, Compensar, Salud Total, Famisanar, Coosalud, Mutual Ser, Aliansalud y las prepagadas. Si alguien nombra una, entiende que habla de su EPS.
+- La app no agenda citas ni calendario. Si necesitan médico, explícales que pidan la cita con su EPS (por la app o la línea de su EPS) y con qué especialista (deportólogo, fisioterapeuta, ortopedista o nutricionista).`;
 
 /** Lo que la IA puede saber del deportista, sin datos personales. */
-export type ContextoIA = { deporte?: string; posicion?: string; tieneEps: boolean; tieneCalendario: boolean };
+export type ContextoIA = { deporte?: string; posicion?: string; tieneEps: boolean };
 
 function contexto(c: ContextoIA) {
   const partes = [
     c.deporte ? `Deporte: ${c.deporte}${c.posicion ? `, posición ${c.posicion}` : ""}.` : "Todavía no sabes su deporte.",
-    c.tieneEps ? "Guardó su EPS: puede pedir citas en la pestaña Citas médicas." : "No guardó EPS: no tiene la pestaña de citas; si la necesita, puede agregarla en Mi cuenta.",
-    c.tieneCalendario ? "Tiene Google Calendar conectado." : "",
+    c.tieneEps ? "Guardó su EPS en la app." : "No guardó EPS en la app.",
   ];
   return partes.filter(Boolean).join(" ");
 }
