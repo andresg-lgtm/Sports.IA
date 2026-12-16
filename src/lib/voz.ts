@@ -36,9 +36,18 @@ export function usePuedeEscuchar() {
   return useSyncExternalStore(nada, () => constructorReconocedor() !== null, () => false);
 }
 
+// Estilo "asistente de película": voz masculina, grave, calmada y elegante.
+// Usa las voces que ya trae cada computador o celular, así que puede sonar distinto en cada uno.
+const VOCES_MASCULINAS = ["alvaro", "jorge", "gonzalo", "pablo", "raul", "dario", "diego", "tomas", "andres", "jose", "enrique", "carlos", "juan", "male", "hombre", "masculin"];
+
 function vozEnEspanol(): SpeechSynthesisVoice | null {
   const voces = window.speechSynthesis.getVoices();
-  for (const idioma of ["es-CO", "es-419", "es-MX", "es-US", "es-ES"]) {
+  const espanol = voces.filter((x) => x.lang.toLowerCase().startsWith("es"));
+  for (const nombre of VOCES_MASCULINAS) {
+    const v = espanol.find((x) => x.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nombre));
+    if (v) return v;
+  }
+  for (const idioma of ["es-ES", "es-CO", "es-419", "es-MX", "es-US"]) {
     const v = voces.find((x) => x.lang.replace("_", "-") === idioma);
     if (v) return v;
   }
@@ -68,7 +77,8 @@ export function hablar(texto: string, alTerminar?: () => void) {
   const voz = vozEnEspanol();
   if (voz) frase.voice = voz;
   frase.lang = voz?.lang ?? "es-CO";
-  frase.rate = 1.05;
+  frase.rate = 0.98; // pausado y seguro
+  frase.pitch = 0.8; // más grave
   frase.onend = () => alTerminar?.();
   frase.onerror = () => alTerminar?.();
   sintesis.speak(frase);
