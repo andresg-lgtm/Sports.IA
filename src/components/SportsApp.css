@@ -632,14 +632,3 @@ a.sa-secondary {
 .sa-photoCap { padding: 8px 10px; font-size: 11px; color: #8B94A7; line-height: 1.35; }
 .sa-photoCap a { color: #3FD0FF; }
 
-/* Voz */
-.sa-msgTools { margin-top: 6px; display: flex; gap: 8px; }
-.sa-speak { background: transparent; border: 1px solid rgba(255,255,255,0.12); color: #B7C0D3; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
-.sa-speak:hover { border-color: #2F7BFF; color: #fff; }
-.sa-speakOn { color: #3FD0FF !important; border-color: #3FD0FF !important; }
-.sa-mic { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: #B7C0D3; display: grid; place-items: center; cursor: pointer; }
-.sa-mic:hover { color: #fff; border-color: #2F7BFF; }
-.sa-mic:disabled { opacity: 0.5; cursor: default; }
-.sa-micOn { background: #E5484D; border-color: #E5484D; color: #fff; animation: sa-pulso 1.2s ease-in-out infinite; }
-@keyframes sa-pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(229,72,77,0.5); } 50% { box-shadow: 0 0 0 8px rgba(229,72,77,0); } }
-@media (prefers-reduced-motion: reduce) { .sa-micOn { animation: none; } }

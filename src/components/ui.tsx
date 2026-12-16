@@ -63,11 +63,6 @@ export const s = {
   photo: "sa-photo",
   photoImg: "sa-photoImg",
   photoCap: "sa-photoCap",
-  msgTools: "sa-msgTools",
-  speak: "sa-speak",
-  speakOn: "sa-speakOn",
-  mic: "sa-mic",
-  micOn: "sa-micOn",
   back: "sa-back",
 };
 

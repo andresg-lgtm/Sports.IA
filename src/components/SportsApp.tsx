@@ -1,7 +1,7 @@
 "use client";
 
 // Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (EPS opcional y calendario) y chat con pestañas.
-// El chat le pregunta al servidor qué responder en /api/chat, y puede leer las respuestas en voz alta.
+// El chat le pregunta al servidor qué responder en /api/chat. La voz llega en la Capa 5 (ElevenLabs).
 
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +10,6 @@ import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { Logo, s } from "./ui";
 import PerfilForm from "./PerfilForm";
 import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
-import { callar, escuchar, hablar, usePuedeEscuchar, usePuedeHablar } from "@/lib/voz";
 
 type Perfil = { name: string; email: string; eps: string; cal: boolean };
 type Enlace = { label: string; url: string };
@@ -51,14 +50,6 @@ export default function SportsApp() {
   const [ctx, setCtx] = useState<Record<string, unknown>>({});
   const listaRef = useRef<HTMLDivElement>(null);
 
-  // Voz: leer respuestas en voz alta y dictar con el micrófono.
-  const puedeHablar = usePuedeHablar();
-  const puedeEscuchar = usePuedeEscuchar();
-  const [vozAuto, setVozAuto] = useState(false);
-  const [hablando, setHablando] = useState<number | null>(null);
-  const [escuchando, setEscuchando] = useState(false);
-  const detenerMic = useRef<(() => void) | null>(null);
-
   // Sin EPS no se muestran las citas médicas.
   const tieneEps = Boolean(perfil?.eps);
   const pestanas = TABS.filter(([, key]) => key !== "cit" || tieneEps);
@@ -72,44 +63,7 @@ export default function SportsApp() {
   const cargando = loading || (user && datos === undefined);
   const pantalla = cargando ? "cargando" : user ? (datos ? "chat" : "perfil") : invitado ? "chat" : "bienvenida";
 
-  function leer(i: number, texto: string) {
-    if (hablando === i) {
-      callar();
-      setHablando(null);
-      return;
-    }
-    setHablando(i);
-    hablar(texto, () => setHablando((h) => (h === i ? null : h)));
-  }
-
-  function cambiarVozAuto() {
-    if (vozAuto) {
-      callar();
-      setHablando(null);
-    }
-    setVozAuto(!vozAuto);
-  }
-
-  function usarMicrofono() {
-    if (escuchando) {
-      detenerMic.current?.();
-      return;
-    }
-    callar();
-    setHablando(null);
-    setEscuchando(true);
-    detenerMic.current = escuchar(
-      (texto) => enviar(texto),
-      () => {
-        setEscuchando(false);
-        detenerMic.current = null;
-      },
-    );
-  }
-
   function nuevoChat() {
-    callar();
-    setHablando(null);
     setMensajes([]);
     setEntrada("");
     setChips([]);
@@ -137,8 +91,6 @@ export default function SportsApp() {
       if (!res.ok) throw new Error("respuesta no válida");
       const r = (await res.json()) as Respuesta;
       setMensajes((m) => [...m, { role: "bot", text: r.msg.text, links: r.msg.links, img: r.msg.img }]);
-      // La respuesta queda justo después del mensaje del deportista.
-      if (vozAuto) leer(mensajes.length + 1, r.msg.text);
       setModo(r.mode);
       setEtapa(r.stage);
       setCtx(r.ctx);
@@ -217,14 +169,6 @@ export default function SportsApp() {
                 </span>
               </div>
               <div className={s.logoRow}>
-                {puedeHablar && (
-                  <button type="button" className={`${s.iconBtn} ${vozAuto ? s.speakOn : ""}`} onClick={cambiarVozAuto} aria-pressed={vozAuto} aria-label={vozAuto ? "Dejar de leer las respuestas en voz alta" : "Leer las respuestas en voz alta"} title={vozAuto ? "Voz activada" : "Activar voz"}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M11 5 6 9H2v6h4l5 4z" />
-                      {vozAuto ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="m22 9-6 6M16 9l6 6" />}
-                    </svg>
-                  </button>
-                )}
                 <button type="button" className={s.iconBtn} onClick={nuevoChat} aria-label="Nuevo chat">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
@@ -299,13 +243,6 @@ export default function SportsApp() {
                           ))}
                         </div>
                       )}
-                      {puedeHablar && (
-                        <div className={s.msgTools}>
-                          <button type="button" className={`${s.speak} ${hablando === i ? s.speakOn : ""}`} onClick={() => leer(i, m.text)} aria-pressed={hablando === i}>
-                            {hablando === i ? "■ Detener" : "🔊 Escuchar"}
-                          </button>
-                        </div>
-                      )}
                     </div>
                   </div>
                 ),
@@ -346,14 +283,6 @@ export default function SportsApp() {
                 placeholder="Escribe tu mensaje…"
                 maxLength={500}
               />
-              {puedeEscuchar && (
-                <button type="button" className={`${s.mic} ${escuchando ? s.micOn : ""}`} onClick={usarMicrofono} disabled={escribiendo} aria-pressed={escuchando} aria-label={escuchando ? "Dejar de escuchar" : "Hablar con el micrófono"}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="9" y="3" width="6" height="11" rx="3" />
-                    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-                  </svg>
-                </button>
-              )}
               <button type="button" className={s.send} onClick={() => enviar(entrada)} disabled={escribiendo} aria-label="Enviar mensaje">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 19V5M6 11l6-6 6 6" />
