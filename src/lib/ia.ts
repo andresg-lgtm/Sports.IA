@@ -40,13 +40,18 @@ Cosas que debes saber de la app:
 
 // Datos confirmados para que la IA no invente campeones recientes. Agrega aquí los nuevos cuando pasen.
 const DATOS_RECIENTES = `Campeones confirmados (usa estos datos tal cual):
+• Mundial 2026 (Estados Unidos, México y Canadá): España (ganó 1-0 a Argentina en la final, en tiempo extra, el 19 de julio de 2026). Es su segundo Mundial, después del de 2010.
+• Copa Libertadores 2026: Palmeiras (ganó 1-0 a Estudiantes de La Plata en la final en Montevideo). Es su cuarta Libertadores.
+• Copa Intercontinental de la FIFA 2026: PSG (ganó 2-0 a Mamelodi Sundowns en la final en Catar). Fue su segunda Intercontinental seguida.
+• Copa Intercontinental de la FIFA 2025: PSG (le ganó a Flamengo por penales).
+• Liga colombiana (Liga BetPlay 2026-II, diciembre de 2026): Independiente Santa Fe (perdió 2-0 la ida con Bucaramanga, ganó 3-1 la vuelta y fue campeón por penales). Es su estrella número 11.
+• Superliga de Colombia 2026: Independiente Santa Fe (le ganó a Junior).
 • Copa Libertadores 2025: Flamengo (ganó 1-0 a Palmeiras en la final en Lima).
 • Copa Libertadores 2024: Botafogo (ganó 3-1 a Atlético Mineiro en la final en Buenos Aires).
 • Copa América 2024: Argentina (ganó 1-0 a Colombia en la final, en tiempo extra).
 • Champions League 2024-25: PSG (ganó 5-0 al Inter en la final).
 • Mundial de Clubes 2025: Chelsea (ganó 3-0 al PSG en la final).
 • Mundial 2022: Argentina (ganó a Francia por penales).
-• Mundial 2026 (Estados Unidos, México y Canadá, junio y julio de 2026) y Copa Libertadores 2026: ya se jugaron, pero no tienes el resultado.
 Para campeones o resultados de 2024 en adelante, usa SOLO esta lista. Si lo que preguntan no está aquí, di con honestidad que no tienes ese dato confirmado y que lo revisen en la página oficial. No adivines.`;
 
 /** La fecha de hoy en Colombia, para que la IA sepa en qué día y año estamos. */
