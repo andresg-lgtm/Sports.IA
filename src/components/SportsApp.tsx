@@ -6,7 +6,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { Logo, s } from "./ui";
 import PerfilForm from "./PerfilForm";
@@ -48,6 +48,17 @@ export default function SportsApp() {
   const [chips, setChips] = useState<string[]>([]);
   const [tema, setTema] = useState(TEMAS[0].id);
   const temaActual = TEMAS.find((t) => t.id === tema) ?? TEMAS[0];
+  // Animación de pestañas: la burbuja azul se desliza y las preguntas entran desde el lado del movimiento.
+  const [direccion, setDireccion] = useState(1);
+  const tabsRef = useRef<HTMLElement>(null);
+  const [burbuja, setBurbuja] = useState<{ left: number; width: number } | null>(null);
+
+  function elegirTema(id: string) {
+    const antes = TEMAS.findIndex((t) => t.id === tema);
+    const despues = TEMAS.findIndex((t) => t.id === id);
+    setDireccion(despues >= antes ? 1 : -1);
+    setTema(id);
+  }
   const [modo, setModo] = useState<string | null>(null);
   const [etapa, setEtapa] = useState<string | null>(null);
   const [ctx, setCtx] = useState<Record<string, unknown>>({});
@@ -55,6 +66,20 @@ export default function SportsApp() {
   const [chatId, setChatId] = useState<string | null>(null);
   const [misChats, setMisChats] = useState<ResumenChat[]>([]);
   const userId = user?.id ?? null;
+
+  // Pone la burbuja debajo de la pestaña elegida (y la reacomoda si cambia el tamaño).
+  useLayoutEffect(() => {
+    const nav = tabsRef.current;
+    if (!nav) return;
+    const medir = () => {
+      const activa = nav.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (activa) setBurbuja({ left: activa.offsetLeft, width: activa.offsetWidth });
+    };
+    medir();
+    const obs = new ResizeObserver(medir);
+    obs.observe(nav);
+    return () => obs.disconnect();
+  }, [tema, userId, invitado, datos]);
 
   // Trae los chats guardados de quien inició sesión.
   useEffect(() => {
@@ -263,7 +288,8 @@ export default function SportsApp() {
               </div>
             </header>
 
-            <nav className={s.tabs} aria-label="Temas recomendados">
+            <nav className={s.tabs} aria-label="Temas recomendados" ref={tabsRef}>
+              {burbuja && <span className={s.tabPill} style={{ transform: `translateX(${burbuja.left}px)`, width: burbuja.width }} aria-hidden="true" />}
               {TEMAS.map((t) => (
                 <button
                   key={t.id}
@@ -271,7 +297,7 @@ export default function SportsApp() {
                   className={`${s.tab} ${t.id === tema ? s.tabOn : ""}`}
                   aria-pressed={t.id === tema}
                   onClick={() => {
-                    setTema(t.id);
+                    elegirTema(t.id);
                     // Con el chat empezado, las recomendaciones salen encima de la caja de texto.
                     if (mensajes.length > 0) setChips(t.preguntas);
                   }}
@@ -289,7 +315,7 @@ export default function SportsApp() {
                     <p className={s.muted}>Habla conmigo como con tu entrenador: pregúntame lo que quieras de deporte.</p>
                   </div>
                   <p className={s.sugTitle}>Recomendado · {temaActual.nombre}</p>
-                  <div className={s.sugGrid}>
+                  <div key={tema} className={`${s.sugGrid} ${s.slideIn}`} style={{ "--dir": direccion } as CSSProperties}>
                     {temaActual.preguntas.map((x) => (
                       <button key={x} type="button" className={s.sug} onClick={() => enviar(x)}>
                         {x}
@@ -358,7 +384,7 @@ export default function SportsApp() {
             </div>
 
             {chips.length > 0 && !escribiendo && (
-              <div className={s.chips}>
+              <div key={chips.join("|")} className={`${s.chips} ${s.slideIn}`} style={{ "--dir": direccion } as CSSProperties}>
                 {chips.map((c) => (
                   <button key={c} type="button" className={s.chip} onClick={() => enviar(c)}>
                     {c}

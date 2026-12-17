@@ -32,6 +32,8 @@ export const s = {
   tabs: "sa-tabs",
   tab: "sa-tab",
   tabOn: "sa-tabOn",
+  tabPill: "sa-tabPill",
+  slideIn: "sa-slideIn",
   sugTitle: "sa-sugTitle",
   history: "sa-history",
   historyList: "sa-historyList",
