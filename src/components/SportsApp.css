@@ -877,3 +877,10 @@ a.sa-secondary {
     margin-right: auto;
   }
 }
+
+/* Capa 5: en celular el botón del asesor de voz queda abajo a la izquierda; le dejamos espacio al chat. */
+@media (max-width: 899px) {
+  .sa-composer {
+    padding-left: 76px;
+  }
+}
