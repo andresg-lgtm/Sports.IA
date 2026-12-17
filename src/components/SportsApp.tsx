@@ -150,6 +150,25 @@ export default function SportsApp() {
     }
   }
 
+  // Lista de chats guardados: va en el panel izquierdo (computador) y en la pantalla vacía (celular).
+  function listaChats() {
+    return (
+      <ul className={s.historyList}>
+        {misChats.map((c) => (
+          <li key={c.id} className={`${s.historyItem} ${c.id === chatId ? s.historyOn : ""}`}>
+            <button type="button" className={s.historyOpen} onClick={() => abrirChat(c.id)} aria-current={c.id === chatId ? "true" : undefined}>
+              <span className={s.historyTitle}>{c.titulo}</span>
+              <span className={s.historyDate}>{new Date(c.actualizado).toLocaleDateString("es-CO", { day: "numeric", month: "short" })}</span>
+            </button>
+            <button type="button" className={s.historyDel} aria-label={`Borrar ${c.titulo}`} onClick={() => borrarChat(c.id, c.titulo)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></svg>
+            </button>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   const saludo = perfil?.name ? perfil.name.split(" ")[0] : "deportista";
   const inicial = perfil?.name ? perfil.name.charAt(0).toUpperCase() : "D";
 
@@ -201,7 +220,24 @@ export default function SportsApp() {
         )}
 
         {pantalla === "chat" && (
-          <>
+          <div className={s.chatLayout}>
+            <aside className={s.side} aria-label="Tus conversaciones">
+              <button type="button" className={s.sideNew} onClick={nuevoChat}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Nuevo chat
+              </button>
+              <p className={s.sideTitle}>Tus conversaciones</p>
+              {!userId ? (
+                <p className={s.sideEmpty}>
+                  <a href="/sign-in">Inicia sesión</a> para guardar tus chats.
+                </p>
+              ) : misChats.length === 0 ? (
+                <p className={s.sideEmpty}>Aquí aparecerán tus chats guardados.</p>
+              ) : (
+                listaChats()
+              )}
+            </aside>
+            <div className={s.main}>
             <header className={s.header}>
               <div className={s.logoRow}>
                 <Logo size={36} />
@@ -261,21 +297,9 @@ export default function SportsApp() {
                     ))}
                   </div>
                   {userId && misChats.length > 0 && (
-                    <section className={s.history} aria-label="Tus conversaciones">
+                    <section className={`${s.history} ${s.historyMobile}`} aria-label="Tus conversaciones">
                       <p className={s.sugTitle}>Tus conversaciones</p>
-                      <ul className={s.historyList}>
-                        {misChats.map((c) => (
-                          <li key={c.id} className={s.historyItem}>
-                            <button type="button" className={s.historyOpen} onClick={() => abrirChat(c.id)}>
-                              <span className={s.historyTitle}>{c.titulo}</span>
-                              <span className={s.historyDate}>{new Date(c.actualizado).toLocaleDateString("es-CO", { day: "numeric", month: "short" })}</span>
-                            </button>
-                            <button type="button" className={s.historyDel} aria-label={`Borrar ${c.titulo}`} onClick={() => borrarChat(c.id, c.titulo)}>
-                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></svg>
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
+                      {listaChats()}
                     </section>
                   )}
                 </div>
@@ -359,7 +383,8 @@ export default function SportsApp() {
                 </svg>
               </button>
             </div>
-          </>
+            </div>
+          </div>
         )}
       </div>
       <p className={s.footer}>© 2026 Sports.AI · Hecho en NEXT</p>

@@ -396,6 +396,51 @@
   place-items: center;
 }
 .sa-historyDel:hover { color: #ff6b6b; background: #1a0f14; }
+.sa-historyOn { border-color: #2f7bff; background: #0f2140; }
+
+/* Pantalla del chat: panel de conversaciones (solo computador) + chat */
+.sa-chatLayout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.sa-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sa-side {
+  display: none;
+}
+.sa-sideNew {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #2f7bff;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sa-sideNew:hover { background: #4a8dff; }
+.sa-sideTitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3fd0ff;
+}
+.sa-sideEmpty {
+  margin: 0;
+  font-size: 13px;
+  color: #8a9bbe;
+}
+.sa-sideEmpty a { color: #3fd0ff; }
 
 .sa-sugGrid {
   display: grid;
@@ -686,12 +731,31 @@ a.sa-secondary {
 
 /* En computador: la app horizontal, más ancha y más baja (como una tablet acostada). */
 @media (min-width: 900px) {
+  .sa-side {
+    flex: none;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 14px;
+    border-right: 1px solid #141c30;
+    background: rgba(5, 7, 13, 0.88);
+    overflow-y: auto;
+  }
+  .sa-side .sa-historyItem { border-color: transparent; background: transparent; }
+  .sa-side .sa-historyItem:hover { background: #0b1120; }
+  .sa-side .sa-historyOn { border-color: #2f7bff; background: #0f2140; }
+  .sa-side .sa-historyDel { border-left: 0; width: 38px; }
+  .sa-side .sa-historyDate { display: none; }
+  .sa-historyMobile {
+    display: none;
+  }
   .sa-phone {
-    max-width: 1400px;
+    max-width: none;
     height: min(660px, calc(100dvh - 90px));
   }
   .sa-sugGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   }
   .sa-tabs {
     justify-content: center;
