@@ -76,7 +76,9 @@ export async function responderConIA(historial: Turno[], c: ContextoIA): Promise
   return null;
 }
 
-async function preguntar(clave: string, modelos: string[], mensajes: { role: string; content: string }[], tiempo: number): Promise<string | null> {
+type Contenido = string | ({ type: "text"; text: string } | { type: "image_url"; image_url: { url: string } })[];
+
+async function preguntar(clave: string, modelos: string[], mensajes: { role: string; content: Contenido }[], tiempo: number, maxTokens = 600, pensar = true): Promise<string | null> {
   try {
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
@@ -89,10 +91,10 @@ async function preguntar(clave: string, modelos: string[], mensajes: { role: str
       body: JSON.stringify({
         models: modelos,
         messages: mensajes,
-        max_tokens: 600,
+        max_tokens: maxTokens,
         temperature: 0.6,
-        // Que los modelos que "piensan" piensen poco, para responder rápido.
-        reasoning: { effort: "low", exclude: true },
+        // Que los modelos que "piensan" piensen poco (o nada), para responder rápido.
+        reasoning: pensar ? { effort: "low", exclude: true } : { enabled: false },
       }),
       signal: AbortSignal.timeout(tiempo),
     });
@@ -100,11 +102,65 @@ async function preguntar(clave: string, modelos: string[], mensajes: { role: str
       console.error("OpenRouter respondió", res.status);
       return null;
     }
-    const datos = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const datos = (await res.json()) as { choices?: { finish_reason?: string; message?: { content?: string | null } }[] };
     const texto = limpiar(datos.choices?.[0]?.message?.content ?? "");
+    if (!texto) console.error("La IA respondió vacío:", datos.choices?.[0]?.finish_reason ?? "sin motivo");
     return texto || null;
   } catch (error) {
     console.error("No se pudo usar la IA:", error instanceof Error ? error.message : "error");
     return null;
   }
+}
+
+// ---------- Análisis de video de un partido ----------
+// El navegador saca unas fotos del clip; aquí solo llegan esas fotos (el video no sale del dispositivo).
+// Modelos gratis que entienden imágenes.
+const RONDAS_VIDEO = [
+  ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"],
+  ["google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3.5-super-vl:free"],
+];
+
+const INSTRUCCIONES_VIDEO = `Eres Sports.AI, un entrenador deportivo que analiza el partido de un deportista joven en Colombia.
+Recibes fotos tomadas en orden a lo largo de un clip de su partido (no es el video completo) y una descripción de quién es el deportista en las imágenes.
+
+Cómo respondes:
+- En español de Colombia, tuteando, cercano, honesto y motivador. Texto plano, sin markdown (nada de asteriscos ni almohadillas).
+- Máximo 250 palabras, con estas secciones exactas, cada una con 2 a 4 puntos que empiecen con •:
+Lo que hiciste bien:
+Lo que puedes mejorar:
+Qué hacer en el próximo partido:
+Ejercicios para entrenarlo: (con series y repeticiones, por ejemplo "Conducción en zigzag: 4 series × 6 repeticiones")
+- Basa todo en lo que se ve en las fotos: posición en la cancha, postura, distancia con rivales y compañeros, orientación del cuerpo, apoyos, ubicación sin balón.
+- Si no logras encontrar al deportista o las fotos no se ven bien, dilo con sinceridad al inicio y da consejos generales para su posición. No inventes jugadas que no se vean.
+- Recuerda que son fotos sueltas: no afirmes cosas que solo se sabrían viendo el movimiento (por ejemplo si un pase llegó), dilo como posibilidad.
+
+Límites (no negociables):
+- Habla solo del rendimiento deportivo. No comentes el cuerpo, la cara, el peso ni la apariencia de nadie.
+- No intentes reconocer quiénes son las personas ni digas nombres. No describas a los otros jugadores más allá de su posición en el juego.
+- No diagnostiques lesiones. Si parece que hubo un golpe o una caída fuerte, recomienda que lo revise un médico.`;
+
+/** Analiza las fotos del partido. Devuelve null si ningún modelo respondió. */
+export async function analizarPartidoConIA(fotos: string[], descripcion: string, duracionSeg: number): Promise<string | null> {
+  const clave = process.env.OPENROUTER_API_KEY;
+  if (!clave) return null;
+  const min = Math.floor(duracionSeg / 60);
+  const seg = Math.round(duracionSeg % 60);
+  const contenido: Contenido = [
+    {
+      type: "text",
+      text: `Quién soy en el video: ${descripcion}\nEl clip dura ${min} min ${seg} s y estas son ${fotos.length} fotos en orden, repartidas a lo largo del clip. Analiza mi partido.`,
+    },
+    ...fotos.map((url) => ({ type: "image_url" as const, image_url: { url } })),
+  ];
+  const mensajes = [
+    { role: "system", content: INSTRUCCIONES_VIDEO as Contenido },
+    { role: "user", content: contenido },
+  ];
+  const tiempos = [35000, 20000];
+  for (const [i, modelos] of RONDAS_VIDEO.entries()) {
+    // Sin "pensar": con muchas fotos, los modelos que piensan gastan todo en eso y no responden.
+    const texto = await preguntar(clave, modelos, mensajes, tiempos[i], 900, false);
+    if (texto) return texto;
+  }
+  return null;
 }

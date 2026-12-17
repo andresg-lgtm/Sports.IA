@@ -6,17 +6,24 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent } from "react";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { Logo, s } from "./ui";
 import PerfilForm from "./PerfilForm";
 import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
+import { duracionVideo, sacarFotos } from "@/lib/fotosVideo";
 import { abrirConversacion, borrarConversacion, guardarConversacion, listarConversaciones, type ResumenChat } from "@/app/conversaciones";
 
 type Perfil = { name: string; email: string; cal: boolean };
 type Enlace = { label: string; url: string };
 type Foto = { src: string; alt: string; credito: string; fuente: string };
 type Mensaje = { role: "user" | "bot"; text: string; links?: Enlace[]; img?: Foto | null };
+/** 125 segundos → "2:05" */
+function minutos(seg: number) {
+  const t = Math.round(seg);
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+}
+
 type Respuesta = {
   msg: { role: "bot"; text: string; links: Enlace[]; img: Foto | null };
   mode: string | null;
@@ -64,6 +71,12 @@ export default function SportsApp() {
   const [ctx, setCtx] = useState<Record<string, unknown>>({});
   const listaRef = useRef<HTMLDivElement>(null);
   const [chatId, setChatId] = useState<string | null>(null);
+  // Análisis de video del partido.
+  const archivoRef = useRef<HTMLInputElement>(null);
+  const [video, setVideo] = useState<{ archivo: File; duracion: number } | null>(null);
+  const [quienSoy, setQuienSoy] = useState("");
+  const [avisoVideo, setAvisoVideo] = useState("");
+  const [estadoVideo, setEstadoVideo] = useState("");
   const [misChats, setMisChats] = useState<ResumenChat[]>([]);
   const userId = user?.id ?? null;
 
@@ -153,19 +166,77 @@ export default function SportsApp() {
       setEtapa(r.stage);
       setCtx(r.ctx);
       setChips(r.chips);
-      if (userId) {
-        // Guardar en Supabase sin hacer esperar al deportista.
-        guardarConversacion(chatId, completo).then((id) => {
-          if (!id) return;
-          setChatId(id);
-          listarConversaciones().then(setMisChats);
-        });
-      }
+      guardar(completo);
     } catch {
       setMensajes((m) => [...m, { role: "bot", text: "Uy, no pude conectarme. Revisa tu internet e inténtalo otra vez." }]);
     } finally {
       setEscribiendo(false);
     }
+  }
+
+  /** Guarda el chat en Supabase sin hacer esperar al deportista (solo con sesión iniciada). */
+  function guardar(completo: Mensaje[]) {
+    if (!userId) return;
+    guardarConversacion(chatId, completo).then((id) => {
+      if (!id) return;
+      setChatId(id);
+      listarConversaciones().then(setMisChats);
+    });
+  }
+
+  async function elegirVideo(e: ChangeEvent<HTMLInputElement>) {
+    const archivo = e.target.files?.[0];
+    e.target.value = "";
+    if (!archivo) return;
+    setAvisoVideo("");
+    setVideo(null);
+    try {
+      const duracion = await duracionVideo(archivo);
+      if (duracion > 300) {
+        setAvisoVideo("Ese video dura más de 5 minutos. Recórtalo a un clip de máximo 3 minutos con tus jugadas.");
+        return;
+      }
+      setVideo({ archivo, duracion });
+    } catch {
+      setAvisoVideo("No pude abrir ese video. Prueba con un video .mp4.");
+    }
+  }
+
+  async function analizarVideo() {
+    if (!video || escribiendo) return;
+    const quien = quienSoy.trim();
+    if (!quien) {
+      setAvisoVideo("Cuéntame quién eres en el video, por ejemplo: soy el 20 del equipo blanco.");
+      return;
+    }
+    const { archivo, duracion } = video;
+    const conPregunta: Mensaje[] = [...mensajes, { role: "user", text: `🎥 Analiza mi partido (clip de ${minutos(duracion)}). ${quien}` }];
+    setMensajes(conPregunta);
+    setVideo(null);
+    setQuienSoy("");
+    setAvisoVideo("");
+    setChips([]);
+    setEscribiendo(true);
+    let respuesta: string;
+    try {
+      setEstadoVideo("Sacando fotos de tu video…");
+      const { fotos } = await sacarFotos(archivo, 12);
+      setEstadoVideo("Estoy viendo tu partido… puede tardar hasta un minuto.");
+      const res = await fetch("/api/video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ descripcion: quien, duracion, fotos }),
+      });
+      const r = (await res.json()) as { text?: string; error?: string };
+      respuesta = r.text ?? r.error ?? "No pude analizar el video. Inténtalo otra vez.";
+    } catch {
+      respuesta = "No pude analizar el video. Revisa tu internet o prueba con un video .mp4 más corto.";
+    }
+    const completo: Mensaje[] = [...conPregunta, { role: "bot", text: respuesta }];
+    setMensajes(completo);
+    setEstadoVideo("");
+    setEscribiendo(false);
+    guardar(completo);
   }
 
   function alPresionar(e: KeyboardEvent<HTMLInputElement>) {
@@ -378,6 +449,7 @@ export default function SportsApp() {
                     <span className={s.dot} />
                     <span className={s.dot} />
                     <span className={s.dot} />
+                    {estadoVideo && <span className={s.typingText}>{estadoVideo}</span>}
                   </div>
                 </div>
               )}
@@ -393,7 +465,59 @@ export default function SportsApp() {
               </div>
             )}
 
+            {(video || avisoVideo) && !escribiendo && (
+              <div className={s.videoPanel}>
+                {video && (
+                  <>
+                    <p className={s.videoName}>
+                      🎥 {video.archivo.name} · {minutos(video.duracion)}
+                    </p>
+                    <input
+                      className={s.composerInput}
+                      value={quienSoy}
+                      onChange={(e) => setQuienSoy(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") analizarVideo();
+                      }}
+                      placeholder="¿Quién eres en el video? Ej: soy el 20 del equipo blanco"
+                      aria-label="Quién eres en el video"
+                      maxLength={200}
+                      autoFocus
+                    />
+                    <div className={s.videoActions}>
+                      <button type="button" className={s.videoGo} onClick={analizarVideo}>
+                        Analizar mi partido
+                      </button>
+                      <button
+                        type="button"
+                        className={s.linkBtn}
+                        onClick={() => {
+                          setVideo(null);
+                          setAvisoVideo("");
+                        }}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                    <p className={s.hint}>Tu video no se sube: la app toma 12 fotos y solo esas se envían a la IA. Sube solo videos tuyos o con permiso de quienes salen.</p>
+                  </>
+                )}
+                {avisoVideo && (
+                  <p className={s.videoAviso} role="alert">
+                    {avisoVideo}
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className={s.composer}>
+              <input ref={archivoRef} type="file" accept="video/*" hidden onChange={elegirVideo} />
+              <button type="button" className={s.attach} onClick={() => archivoRef.current?.click()} disabled={escribiendo} aria-label="Subir video de mi partido" title="Subir video de mi partido">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="6" width="14" height="12" rx="2" />
+                  <path d="M16 10l6-3v10l-6-3z" />
+                </svg>
+              </button>
               <input
                 className={s.composerInput}
                 aria-label="Escribe tu mensaje a Sports.AI"
