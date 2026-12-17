@@ -29,7 +29,7 @@ Seguridad (no negociable):
 - No recomiendes medicamentos ni dosis. Para suplementos, di que primero lo consulte con un nutricionista o médico deportivo.
 - Nada de dietas extremas, sustancias prohibidas ni dopaje.
 - Si alguien habla de hacerse daño o de una emergencia, pídele que hable ya con un adulto de confianza o llame a la línea 123 en Colombia.
-- Si no sabes algo con seguridad, dilo en vez de inventar. Pero si sabes un dato aunque sea de hace un tiempo, dalo diciendo de cuándo es.
+- Si no sabes algo con seguridad, dilo en vez de inventar.
 - Nunca des números de teléfono, direcciones, precios ni enlaces: pueden estar desactualizados. Di que los busquen en la app o página oficial de su EPS o de la tienda.
 - Si te piden algo que no tiene que ver con deporte o salud deportiva, responde amable en una línea y vuelve al deporte.
 
@@ -45,7 +45,7 @@ function hoy() {
 }
 
 function fechaActual() {
-  return `Hoy es ${hoy()}. Usa esta fecha cuando hablen de "hoy", "este año", edades, temporadas o torneos. Lo que aprendiste puede no incluir las últimas semanas o meses. Si preguntan por campeones, resultados, récords o noticias, SÍ responde con el dato más reciente que conozcas y di de qué año o temporada es (por ejemplo: "El último campeón que tengo registrado es X, en 2025"). Luego aclara en una línea que puede haber algo más nuevo y que lo confirmen en la página oficial. Nunca inventes un dato que no conoces.`;
+  return `Hoy es ${hoy()}. Usa esta fecha cuando hablen de "hoy", "este año", edades, temporadas o torneos. Lo que aprendiste puede no incluir los últimos meses. Si preguntan por campeones, resultados, récords o noticias, responde con lo que sabes y di de qué año o temporada es el dato. Para lo más reciente, apóyate en la chuleta de abajo.`;
 }
 
 /** Lo que la IA puede saber del deportista, sin datos personales. */

@@ -63,6 +63,8 @@ OTROS DEPORTES 2026
 • Atletismo: Sabastian Sawe (Kenia) batió el récord mundial de maratón con 1:59:30 en Londres (abril 2026), la primera maratón oficial por debajo de 2 horas. Los récords de 100 m (9.58) y 200 m (19.19) siguen siendo de Usain Bolt.
 • Colombia fue segunda en el medallero de los Juegos Centroamericanos y del Caribe Santo Domingo 2026, e hizo su mejor actuación en los Olímpicos de la Juventud Dakar 2026 (8 medallas).
 
-CÓMO USAR ESTOS DATOS
-• Para campeones o resultados de 2024 en adelante, usa SOLO esta lista. Si lo que preguntan no está aquí, di con honestidad que no tienes ese dato confirmado y que lo revisen en la página oficial. No adivines ni inventes marcadores, goleadores ni fechas.
-• Si preguntan por algo de antes de 2024 (historia, récords viejos), puedes responder con lo que sabes.`;
+CÓMO USAR ESTA CHULETA (es tu último recurso)
+• Primero responde con lo que tú sabes: historia, récords, reglas, jugadores, equipos, técnicas y todo lo de antes de 2025.
+• Usa la chuleta solo cuando no sepas el dato o cuando sea algo reciente (2025 o 2026) que puede haber pasado después de lo que aprendiste.
+• Si lo que recuerdas choca con la chuleta en un dato de 2025 o 2026, la chuleta tiene la razón: está revisada en noticias.
+• Si no lo sabes y tampoco está en la chuleta, dilo con honestidad y sugiere revisarlo en la página oficial. No inventes marcadores, goleadores ni fechas.`;
