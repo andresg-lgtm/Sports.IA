@@ -13,6 +13,7 @@
     "@workos-inc/authkit-nextjs": "^4.7.0",
     "@workos-inc/node": "^12.6.0",
     "next": "16.4.6",
+    "posthog-js": "^1.465.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

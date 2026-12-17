@@ -12,6 +12,7 @@ import { Logo, s } from "./ui";
 import PerfilForm from "./PerfilForm";
 import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
 import { duracionVideo, sacarFotos } from "@/lib/fotosVideo";
+import { medir } from "@/lib/metricas";
 import { abrirConversacion, borrarConversacion, guardarConversacion, listarConversaciones, type ResumenChat } from "@/app/conversaciones";
 
 type Perfil = { name: string; email: string; cal: boolean };
@@ -65,6 +66,7 @@ export default function SportsApp() {
     const despues = TEMAS.findIndex((t) => t.id === id);
     setDireccion(despues >= antes ? 1 : -1);
     setTema(id);
+    if (id !== tema) medir("pestana_tocada", { tema: id });
   }
   const [modo, setModo] = useState<string | null>(null);
   const [etapa, setEtapa] = useState<string | null>(null);
@@ -84,12 +86,12 @@ export default function SportsApp() {
   useLayoutEffect(() => {
     const nav = tabsRef.current;
     if (!nav) return;
-    const medir = () => {
+    const medirBurbuja = () => {
       const activa = nav.querySelector<HTMLElement>('[aria-pressed="true"]');
       if (activa) setBurbuja({ left: activa.offsetLeft, width: activa.offsetWidth });
     };
-    medir();
-    const obs = new ResizeObserver(medir);
+    medirBurbuja();
+    const obs = new ResizeObserver(medirBurbuja);
     obs.observe(nav);
     return () => obs.disconnect();
   }, [tema, userId, invitado, datos]);
@@ -117,6 +119,7 @@ export default function SportsApp() {
   async function borrarChat(id: string, titulo: string) {
     if (!window.confirm(`¿Borrar la conversación "${titulo}"? No se puede recuperar.`)) return;
     if (await borrarConversacion(id)) {
+      medir("chat_borrado", {});
       setMisChats((l) => l.filter((c) => c.id !== id));
       if (chatId === id) nuevoChat();
     }
@@ -141,9 +144,10 @@ export default function SportsApp() {
     setCtx({});
   }
 
-  async function enviar(texto: string) {
+  async function enviar(texto: string, origen: "escrita" | "sugerencia" | "chip" = "escrita") {
     const t = texto.trim();
     if (!t || escribiendo) return;
+    medir("pregunta_enviada", { origen, tema });
     const conPregunta: Mensaje[] = [...mensajes, { role: "user", text: t }];
     setMensajes(conPregunta);
     setEntrada("");
@@ -229,7 +233,9 @@ export default function SportsApp() {
       });
       const r = (await res.json()) as { text?: string; error?: string };
       respuesta = r.text ?? r.error ?? "No pude analizar el video. Inténtalo otra vez.";
+      medir("video_analizado", { duracion_seg: Math.round(duracion), exito: res.ok && Boolean(r.text) && !r.text?.startsWith("Uy,") });
     } catch {
+      medir("video_analizado", { duracion_seg: Math.round(duracion), exito: false });
       respuesta = "No pude analizar el video. Revisa tu internet o prueba con un video .mp4 más corto.";
     }
     const completo: Mensaje[] = [...conPregunta, { role: "bot", text: respuesta }];
@@ -249,7 +255,7 @@ export default function SportsApp() {
   // Lista de chats guardados: va en el panel izquierdo (computador) y en la pantalla vacía (celular).
   function listaChats() {
     return (
-      <ul className={s.historyList}>
+      <ul className={`${s.historyList} ph-no-capture`}>
         {misChats.map((c) => (
           <li key={c.id} className={`${s.historyItem} ${c.id === chatId ? s.historyOn : ""}`}>
             <button type="button" className={s.historyOpen} onClick={() => abrirChat(c.id)} aria-current={c.id === chatId ? "true" : undefined}>
@@ -378,7 +384,7 @@ export default function SportsApp() {
               ))}
             </nav>
 
-            <div className={s.list} ref={listaRef} aria-live="polite">
+            <div className={`${s.list} ph-no-capture`} ref={listaRef} aria-live="polite">
               {mensajes.length === 0 && !escribiendo && (
                 <div className={s.empty}>
                   <div className={s.emptyHead}>
@@ -388,7 +394,7 @@ export default function SportsApp() {
                   <p className={s.sugTitle}>Recomendado · {temaActual.nombre}</p>
                   <div key={tema} className={`${s.sugGrid} ${s.slideIn}`} style={{ "--dir": direccion } as CSSProperties}>
                     {temaActual.preguntas.map((x) => (
-                      <button key={x} type="button" className={s.sug} onClick={() => enviar(x)}>
+                      <button key={x} type="button" className={s.sug} onClick={() => enviar(x, "sugerencia")}>
                         {x}
                       </button>
                     ))}
@@ -458,7 +464,7 @@ export default function SportsApp() {
             {chips.length > 0 && !escribiendo && (
               <div key={chips.join("|")} className={`${s.chips} ${s.slideIn}`} style={{ "--dir": direccion } as CSSProperties}>
                 {chips.map((c) => (
-                  <button key={c} type="button" className={s.chip} onClick={() => enviar(c)}>
+                  <button key={c} type="button" className={s.chip} onClick={() => enviar(c, "chip")}>
                     {c}
                   </button>
                 ))}
@@ -466,7 +472,7 @@ export default function SportsApp() {
             )}
 
             {(video || avisoVideo) && !escribiendo && (
-              <div className={s.videoPanel}>
+              <div className={`${s.videoPanel} ph-no-capture`}>
                 {video && (
                   <>
                     <p className={s.videoName}>
