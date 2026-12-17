@@ -3,6 +3,7 @@
 // Al modelo no le mandamos el nombre ni el correo del deportista.
 
 import "server-only";
+import { CHULETA } from "./chuleta";
 
 export type Turno = { role: "user" | "assistant"; content: string };
 
@@ -37,22 +38,6 @@ Cosas que debes saber de la app:
 - Para calzado o tipo de pie, la app tiene un asistente con fotos: si preguntan qué zapatos o guayos comprar, diles que escriban "¿Qué guayos me sirven?" (o "¿qué tenis me sirven?").
 - En Colombia las EPS son aseguradoras de salud, por ejemplo: Sura, Sanitas, Nueva EPS, Compensar, Salud Total, Famisanar, Coosalud, Mutual Ser, Aliansalud y las prepagadas. Si alguien nombra una, entiende que habla de su EPS.
 - La app no agenda citas ni calendario. Si necesitan médico, explícales que pidan la cita con su EPS (por la app o la línea de su EPS) y con qué especialista (deportólogo, fisioterapeuta, ortopedista o nutricionista).`;
-
-// Datos confirmados para que la IA no invente campeones recientes. Agrega aquí los nuevos cuando pasen.
-const DATOS_RECIENTES = `Campeones confirmados (usa estos datos tal cual):
-• Mundial 2026 (Estados Unidos, México y Canadá): España (ganó 1-0 a Argentina en la final, en tiempo extra, el 19 de julio de 2026). Es su segundo Mundial, después del de 2010.
-• Copa Libertadores 2026: Palmeiras (ganó 1-0 a Estudiantes de La Plata en la final en Montevideo). Es su cuarta Libertadores.
-• Copa Intercontinental de la FIFA 2026: PSG (ganó 2-0 a Mamelodi Sundowns en la final en Catar). Fue su segunda Intercontinental seguida.
-• Copa Intercontinental de la FIFA 2025: PSG (le ganó a Flamengo por penales).
-• Liga colombiana (Liga BetPlay 2026-II, diciembre de 2026): Independiente Santa Fe (perdió 2-0 la ida con Bucaramanga, ganó 3-1 la vuelta y fue campeón por penales). Es su estrella número 11.
-• Superliga de Colombia 2026: Independiente Santa Fe (le ganó a Junior).
-• Copa Libertadores 2025: Flamengo (ganó 1-0 a Palmeiras en la final en Lima).
-• Copa Libertadores 2024: Botafogo (ganó 3-1 a Atlético Mineiro en la final en Buenos Aires).
-• Copa América 2024: Argentina (ganó 1-0 a Colombia en la final, en tiempo extra).
-• Champions League 2024-25: PSG (ganó 5-0 al Inter en la final).
-• Mundial de Clubes 2025: Chelsea (ganó 3-0 al PSG en la final).
-• Mundial 2022: Argentina (ganó a Francia por penales).
-Para campeones o resultados de 2024 en adelante, usa SOLO esta lista. Si lo que preguntan no está aquí, di con honestidad que no tienes ese dato confirmado y que lo revisen en la página oficial. No adivines.`;
 
 /** La fecha de hoy en Colombia, para que la IA sepa en qué día y año estamos. */
 function hoy() {
@@ -91,7 +76,7 @@ export function iaDisponible() {
 export async function responderConIA(historial: Turno[], c: ContextoIA): Promise<string | null> {
   const clave = process.env.OPENROUTER_API_KEY;
   if (!clave) return null;
-  const mensajes = [{ role: "system", content: `${INSTRUCCIONES}\n\n${fechaActual()}\n\n${DATOS_RECIENTES}\n\nSobre este deportista: ${contexto(c)}` }, ...historial];
+  const mensajes = [{ role: "system", content: `${INSTRUCCIONES}\n\n${fechaActual()}\n\n${CHULETA}\n\nSobre este deportista: ${contexto(c)}` }, ...historial];
   // Máximo unos 24 segundos en total: 14 para la primera ronda y 10 para la segunda.
   const tiempos = [14000, 10000];
   for (const [i, modelos] of RONDAS.entries()) {
