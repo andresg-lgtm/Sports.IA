@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@elevenlabs/react": "^1.26.6",
     "@supabase/supabase-js": "^2.120.1",
     "@workos-inc/authkit-nextjs": "^4.7.0",
     "@workos-inc/node": "^12.6.0",

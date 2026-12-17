@@ -878,9 +878,27 @@ a.sa-secondary {
   }
 }
 
-/* Capa 5: en celular el botón del asesor de voz queda abajo a la izquierda; le dejamos espacio al chat. */
-@media (max-width: 899px) {
-  .sa-composer {
-    padding-left: 76px;
-  }
+/* Capa 5: botón de micrófono para hablar con Max */
+.sa-vozCaja { position: relative; flex: none; }
+.sa-vozActivo { background: #2f7bff; border-color: #2f7bff; color: #fff; animation: sa-vozPulso 1.6s ease-in-out infinite; }
+.sa-vozHablando { background: #3fd0ff; border-color: #3fd0ff; color: #04101f; }
+.sa-vozEstado {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #0b1120;
+  border: 1px solid #2f7bff;
+  color: #cfe0ff;
+  font-size: 13px;
+  white-space: nowrap;
+  z-index: 5;
 }
+.sa-vozError { border-color: #ff6b6b; color: #ffc9c9; white-space: normal; width: 260px; border-radius: 12px; }
+@keyframes sa-vozPulso {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(47, 123, 255, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(47, 123, 255, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .sa-vozActivo { animation: none; } }

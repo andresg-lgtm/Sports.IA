@@ -13,6 +13,7 @@ import PerfilForm from "./PerfilForm";
 import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
 import { duracionVideo, sacarFotos } from "@/lib/fotosVideo";
 import { medir } from "@/lib/metricas";
+import dynamic from "next/dynamic";
 import { abrirConversacion, borrarConversacion, guardarConversacion, listarConversaciones, type ResumenChat } from "@/app/conversaciones";
 
 type Perfil = { name: string; email: string; cal: boolean };
@@ -41,6 +42,9 @@ const TEMAS = [
   { id: "nutricion", nombre: "Nutrición", preguntas: ["¿Qué como antes de un partido?", "¿Qué como después de entrenar?", "¿Cuánta agua debo tomar al día?", "Dame ideas de meriendas saludables"] },
   { id: "calzado", nombre: "Calzado", preguntas: ["¿Qué guayos me sirven?", "¿Cómo sé si tengo pie plano?", "¿Cada cuánto cambio mis tenis de correr?", "¿Cómo evito las ampollas en los pies?"] },
 ];
+
+// El micrófono de Max solo funciona en el navegador, así que no se arma en el servidor.
+const BotonVoz = dynamic(() => import("./BotonVoz"), { ssr: false });
 
 export default function SportsApp() {
   const { user, loading } = useAuth();
@@ -524,6 +528,7 @@ export default function SportsApp() {
                   <path d="M16 10l6-3v10l-6-3z" />
                 </svg>
               </button>
+              <BotonVoz />
               <input
                 className={s.composerInput}
                 aria-label="Escribe tu mensaje a Sports.AI"

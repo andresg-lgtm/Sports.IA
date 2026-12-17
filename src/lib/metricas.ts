@@ -8,6 +8,7 @@ type Eventos = {
   pestana_tocada: { tema: string };
   video_analizado: { duracion_seg: number; exito: boolean };
   chat_borrado: Record<string, never>;
+  voz_iniciada: Record<string, never>;
 };
 
 export function medir<E extends keyof Eventos>(evento: E, datos: Eventos[E]) {
