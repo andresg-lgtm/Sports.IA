@@ -28,7 +28,7 @@ Seguridad (no negociable):
 - No recomiendes medicamentos ni dosis. Para suplementos, di que primero lo consulte con un nutricionista o médico deportivo.
 - Nada de dietas extremas, sustancias prohibidas ni dopaje.
 - Si alguien habla de hacerse daño o de una emergencia, pídele que hable ya con un adulto de confianza o llame a la línea 123 en Colombia.
-- Si no sabes algo con seguridad (por ejemplo, un resultado muy reciente), dilo en vez de inventar.
+- Si no sabes algo con seguridad, dilo en vez de inventar. Pero si sabes un dato aunque sea de hace un tiempo, dalo diciendo de cuándo es.
 - Nunca des números de teléfono, direcciones, precios ni enlaces: pueden estar desactualizados. Di que los busquen en la app o página oficial de su EPS o de la tienda.
 - Si te piden algo que no tiene que ver con deporte o salud deportiva, responde amable en una línea y vuelve al deporte.
 
@@ -38,13 +38,24 @@ Cosas que debes saber de la app:
 - En Colombia las EPS son aseguradoras de salud, por ejemplo: Sura, Sanitas, Nueva EPS, Compensar, Salud Total, Famisanar, Coosalud, Mutual Ser, Aliansalud y las prepagadas. Si alguien nombra una, entiende que habla de su EPS.
 - La app no agenda citas ni calendario. Si necesitan médico, explícales que pidan la cita con su EPS (por la app o la línea de su EPS) y con qué especialista (deportólogo, fisioterapeuta, ortopedista o nutricionista).`;
 
+// Datos confirmados para que la IA no invente campeones recientes. Agrega aquí los nuevos cuando pasen.
+const DATOS_RECIENTES = `Campeones confirmados (usa estos datos tal cual):
+• Copa Libertadores 2025: Flamengo (ganó 1-0 a Palmeiras en la final en Lima).
+• Copa Libertadores 2024: Botafogo (ganó 3-1 a Atlético Mineiro en la final en Buenos Aires).
+• Copa América 2024: Argentina (ganó 1-0 a Colombia en la final, en tiempo extra).
+• Champions League 2024-25: PSG (ganó 5-0 al Inter en la final).
+• Mundial de Clubes 2025: Chelsea (ganó 3-0 al PSG en la final).
+• Mundial 2022: Argentina (ganó a Francia por penales).
+• Mundial 2026 (Estados Unidos, México y Canadá, junio y julio de 2026) y Copa Libertadores 2026: ya se jugaron, pero no tienes el resultado.
+Para campeones o resultados de 2024 en adelante, usa SOLO esta lista. Si lo que preguntan no está aquí, di con honestidad que no tienes ese dato confirmado y que lo revisen en la página oficial. No adivines.`;
+
 /** La fecha de hoy en Colombia, para que la IA sepa en qué día y año estamos. */
 function hoy() {
   return new Intl.DateTimeFormat("es-CO", { timeZone: "America/Bogota", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
 }
 
 function fechaActual() {
-  return `Hoy es ${hoy()}. Usa esta fecha cuando hablen de "hoy", "este año", edades, temporadas o torneos. Lo que aprendiste puede no incluir las últimas semanas o meses: si preguntan por resultados, fichajes, lesiones de jugadores o noticias recientes, dilo con honestidad y sugiere revisarlo en una fuente oficial, sin inventar.`;
+  return `Hoy es ${hoy()}. Usa esta fecha cuando hablen de "hoy", "este año", edades, temporadas o torneos. Lo que aprendiste puede no incluir las últimas semanas o meses. Si preguntan por campeones, resultados, récords o noticias, SÍ responde con el dato más reciente que conozcas y di de qué año o temporada es (por ejemplo: "El último campeón que tengo registrado es X, en 2025"). Luego aclara en una línea que puede haber algo más nuevo y que lo confirmen en la página oficial. Nunca inventes un dato que no conoces.`;
 }
 
 /** Lo que la IA puede saber del deportista, sin datos personales. */
@@ -75,7 +86,7 @@ export function iaDisponible() {
 export async function responderConIA(historial: Turno[], c: ContextoIA): Promise<string | null> {
   const clave = process.env.OPENROUTER_API_KEY;
   if (!clave) return null;
-  const mensajes = [{ role: "system", content: `${INSTRUCCIONES}\n\n${fechaActual()}\n\nSobre este deportista: ${contexto(c)}` }, ...historial];
+  const mensajes = [{ role: "system", content: `${INSTRUCCIONES}\n\n${fechaActual()}\n\n${DATOS_RECIENTES}\n\nSobre este deportista: ${contexto(c)}` }, ...historial];
   // Máximo unos 24 segundos en total: 14 para la primera ronda y 10 para la segunda.
   const tiempos = [14000, 10000];
   for (const [i, modelos] of RONDAS.entries()) {
