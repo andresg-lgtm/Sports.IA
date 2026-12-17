@@ -456,9 +456,15 @@ export default function SportsApp() {
                   </div>
                   <div className={s.typing}>
                     <span className={s.srOnly}>Sports.AI está escribiendo</span>
-                    <span className={s.dot} />
-                    <span className={s.dot} />
-                    <span className={s.dot} />
+                    <span className={s.balonCaja} aria-hidden="true">
+                      <svg className={s.balon} width="22" height="22" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10.5" fill="#0b1120" stroke="#3FD0FF" strokeWidth="1.5" />
+                        <polygon points="12,8 15.8,10.8 14.4,15.2 9.6,15.2 8.2,10.8" fill="#3FD0FF" />
+                        <path d="M12 8V1.8M15.8 10.8l5.9-1.9M14.4 15.2l3.6 5M9.6 15.2l-3.6 5M8.2 10.8L2.3 8.9" stroke="#3FD0FF" strokeWidth="1.3" strokeLinecap="round" />
+                        <path d="M6.2 5.6a8.2 8.2 0 0 1 4.6-2.2" stroke="#2F7BFF" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+                      </svg>
+                      <span className={s.balonSombra} />
+                    </span>
                     {estadoVideo && <span className={s.typingText}>{estadoVideo}</span>}
                   </div>
                 </div>
