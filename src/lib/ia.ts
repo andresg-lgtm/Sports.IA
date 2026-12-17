@@ -9,7 +9,7 @@ export type Turno = { role: "user" | "assistant"; content: string };
 // Modelos gratis, en dos rondas. En cada ronda, si un modelo está lleno, OpenRouter prueba el siguiente.
 // Los modelos gratis se comparten con mucha gente y a veces se saturan: por eso hay varios de respaldo.
 const RONDAS = [
-  ["google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "z-ai/glm-5.3:free"],
+  ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free", "z-ai/glm-5.3:free"],
   ["google/gemma-4-26b-a4b-it:free", "~z-ai/glm-latest:free", "nvidia/nemotron-3-ultra-550b-a55b:free"],
 ];
 
@@ -37,6 +37,15 @@ Cosas que debes saber de la app:
 - Para calzado o tipo de pie, la app tiene un asistente con fotos: si preguntan qué zapatos o guayos comprar, diles que escriban "¿Qué guayos me sirven?" (o "¿qué tenis me sirven?").
 - En Colombia las EPS son aseguradoras de salud, por ejemplo: Sura, Sanitas, Nueva EPS, Compensar, Salud Total, Famisanar, Coosalud, Mutual Ser, Aliansalud y las prepagadas. Si alguien nombra una, entiende que habla de su EPS.
 - La app no agenda citas ni calendario. Si necesitan médico, explícales que pidan la cita con su EPS (por la app o la línea de su EPS) y con qué especialista (deportólogo, fisioterapeuta, ortopedista o nutricionista).`;
+
+/** La fecha de hoy en Colombia, para que la IA sepa en qué día y año estamos. */
+function hoy() {
+  return new Intl.DateTimeFormat("es-CO", { timeZone: "America/Bogota", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+}
+
+function fechaActual() {
+  return `Hoy es ${hoy()}. Usa esta fecha cuando hablen de "hoy", "este año", edades, temporadas o torneos. Lo que aprendiste puede no incluir las últimas semanas o meses: si preguntan por resultados, fichajes, lesiones de jugadores o noticias recientes, dilo con honestidad y sugiere revisarlo en una fuente oficial, sin inventar.`;
+}
 
 /** Lo que la IA puede saber del deportista, sin datos personales. */
 export type ContextoIA = { deporte?: string; posicion?: string };
@@ -66,7 +75,7 @@ export function iaDisponible() {
 export async function responderConIA(historial: Turno[], c: ContextoIA): Promise<string | null> {
   const clave = process.env.OPENROUTER_API_KEY;
   if (!clave) return null;
-  const mensajes = [{ role: "system", content: `${INSTRUCCIONES}\n\nSobre este deportista: ${contexto(c)}` }, ...historial];
+  const mensajes = [{ role: "system", content: `${INSTRUCCIONES}\n\n${fechaActual()}\n\nSobre este deportista: ${contexto(c)}` }, ...historial];
   // Máximo unos 24 segundos en total: 14 para la primera ronda y 10 para la segunda.
   const tiempos = [14000, 10000];
   for (const [i, modelos] of RONDAS.entries()) {
