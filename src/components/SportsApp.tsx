@@ -2,6 +2,7 @@
 
 // Front de Sports.AI: bienvenida, inicio de sesión con WorkOS, perfil (calendario) y chat con IA.
 // El chat le pregunta al servidor qué responder en /api/chat. La voz llega en la Capa 5 (ElevenLabs).
+// Con sesión iniciada, cada chat se guarda en Supabase (Capa 3) y se puede abrir o borrar después.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { Logo, s } from "./ui";
 import PerfilForm from "./PerfilForm";
 import { guardarDatosPerfil, useDatosPerfil } from "@/lib/perfil";
+import { abrirConversacion, borrarConversacion, guardarConversacion, listarConversaciones, type ResumenChat } from "@/app/conversaciones";
 
 type Perfil = { name: string; email: string; cal: boolean };
 type Enlace = { label: string; url: string };
@@ -50,6 +52,37 @@ export default function SportsApp() {
   const [etapa, setEtapa] = useState<string | null>(null);
   const [ctx, setCtx] = useState<Record<string, unknown>>({});
   const listaRef = useRef<HTMLDivElement>(null);
+  const [chatId, setChatId] = useState<string | null>(null);
+  const [misChats, setMisChats] = useState<ResumenChat[]>([]);
+  const userId = user?.id ?? null;
+
+  // Trae los chats guardados de quien inició sesión.
+  useEffect(() => {
+    if (!userId) return;
+    let vigente = true;
+    listarConversaciones().then((l) => {
+      if (vigente) setMisChats(l);
+    });
+    return () => {
+      vigente = false;
+    };
+  }, [userId]);
+
+  async function abrirChat(id: string) {
+    const guardados = await abrirConversacion(id);
+    if (!guardados) return;
+    nuevoChat();
+    setChatId(id);
+    setMensajes(guardados);
+  }
+
+  async function borrarChat(id: string, titulo: string) {
+    if (!window.confirm(`¿Borrar la conversación "${titulo}"? No se puede recuperar.`)) return;
+    if (await borrarConversacion(id)) {
+      setMisChats((l) => l.filter((c) => c.id !== id));
+      if (chatId === id) nuevoChat();
+    }
+  }
 
   useEffect(() => {
     const el = listaRef.current;
@@ -61,6 +94,7 @@ export default function SportsApp() {
   const pantalla = cargando ? "cargando" : user ? (datos ? "chat" : "perfil") : invitado ? "chat" : "bienvenida";
 
   function nuevoChat() {
+    setChatId(null);
     setMensajes([]);
     setEntrada("");
     setChips([]);
@@ -72,7 +106,8 @@ export default function SportsApp() {
   async function enviar(texto: string) {
     const t = texto.trim();
     if (!t || escribiendo) return;
-    setMensajes((m) => [...m, { role: "user", text: t }]);
+    const conPregunta: Mensaje[] = [...mensajes, { role: "user", text: t }];
+    setMensajes(conPregunta);
     setEntrada("");
     setChips([]);
     setEscribiendo(true);
@@ -87,11 +122,20 @@ export default function SportsApp() {
       ]);
       if (!res.ok) throw new Error("respuesta no válida");
       const r = (await res.json()) as Respuesta;
-      setMensajes((m) => [...m, { role: "bot", text: r.msg.text, links: r.msg.links, img: r.msg.img }]);
+      const completo: Mensaje[] = [...conPregunta, { role: "bot", text: r.msg.text, links: r.msg.links, img: r.msg.img }];
+      setMensajes(completo);
       setModo(r.mode);
       setEtapa(r.stage);
       setCtx(r.ctx);
       setChips(r.chips);
+      if (userId) {
+        // Guardar en Supabase sin hacer esperar al deportista.
+        guardarConversacion(chatId, completo).then((id) => {
+          if (!id) return;
+          setChatId(id);
+          listarConversaciones().then(setMisChats);
+        });
+      }
     } catch {
       setMensajes((m) => [...m, { role: "bot", text: "Uy, no pude conectarme. Revisa tu internet e inténtalo otra vez." }]);
     } finally {
@@ -216,6 +260,24 @@ export default function SportsApp() {
                       </button>
                     ))}
                   </div>
+                  {userId && misChats.length > 0 && (
+                    <section className={s.history} aria-label="Tus conversaciones">
+                      <p className={s.sugTitle}>Tus conversaciones</p>
+                      <ul className={s.historyList}>
+                        {misChats.map((c) => (
+                          <li key={c.id} className={s.historyItem}>
+                            <button type="button" className={s.historyOpen} onClick={() => abrirChat(c.id)}>
+                              <span className={s.historyTitle}>{c.titulo}</span>
+                              <span className={s.historyDate}>{new Date(c.actualizado).toLocaleDateString("es-CO", { day: "numeric", month: "short" })}</span>
+                            </button>
+                            <button type="button" className={s.historyDel} aria-label={`Borrar ${c.titulo}`} onClick={() => borrarChat(c.id, c.titulo)}>
+                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></svg>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
                 </div>
               )}
 
