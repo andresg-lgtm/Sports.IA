@@ -916,3 +916,12 @@ a.sa-secondary {
   50% { box-shadow: 0 0 0 10px rgba(47, 123, 255, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .sa-vozActivo { animation: none; } }
+
+/* Galería de fotos de comida (nutrición) */
+.sa-galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; max-width: 380px; }
+.sa-comida { margin: 0; border-radius: 12px; overflow: hidden; background: #0E1422; border: 1px solid rgba(255,255,255,0.08); }
+.sa-comidaImg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.sa-comidaCap { padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.sa-comidaCap b { font-size: 12px; color: #E8ECF4; font-weight: 600; }
+.sa-comidaCap a { font-size: 10px; color: #8B94A7; text-decoration: none; }
+.sa-comidaCap a:hover { color: #3FD0FF; text-decoration: underline; }

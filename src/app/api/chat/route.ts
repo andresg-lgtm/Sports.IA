@@ -3,6 +3,7 @@
 // el cerebro escrito a mano. Si la IA falla, se muestra un aviso para intentar de nuevo.
 import { reply } from "@/lib/brain";
 import { iaDisponible, responderConIA, type Turno } from "@/lib/ia";
+import { esPreguntaDeNutricion, fotosDeComidas } from "@/lib/nutricion";
 
 function esObjeto(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
@@ -56,7 +57,10 @@ export async function POST(request: Request) {
     });
     if (textoIA) {
       // La IA respondió: no queda ningún flujo guiado a medias.
-      return Response.json({ ...respuesta, msg: { ...respuesta.msg, text: textoIA, ia: true }, mode: null, stage: null, chips: [] });
+      // Nutrición: fotos de las comidas que la IA mencionó (hasta 4).
+      const deNutricion = body.tema === "nutricion" || esPreguntaDeNutricion(mensaje);
+      const galeria = deNutricion ? fotosDeComidas(textoIA) : [];
+      return Response.json({ ...respuesta, msg: { ...respuesta.msg, text: textoIA, ia: true, galeria }, mode: null, stage: null, chips: [] });
     }
   }
 

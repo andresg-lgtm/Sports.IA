@@ -19,7 +19,7 @@ import { abrirConversacion, borrarConversacion, guardarConversacion, listarConve
 type Perfil = { name: string; email: string; cal: boolean };
 type Enlace = { label: string; url: string };
 type Foto = { src: string; alt: string; credito: string; fuente: string };
-type Mensaje = { role: "user" | "bot"; text: string; links?: Enlace[]; img?: Foto | null };
+type Mensaje = { role: "user" | "bot"; text: string; links?: Enlace[]; img?: Foto | null; galeria?: Foto[] };
 /** 125 segundos → "2:05" */
 function minutos(seg: number) {
   const t = Math.round(seg);
@@ -27,7 +27,7 @@ function minutos(seg: number) {
 }
 
 type Respuesta = {
-  msg: { role: "bot"; text: string; links: Enlace[]; img: Foto | null };
+  msg: { role: "bot"; text: string; links: Enlace[]; img: Foto | null; galeria?: Foto[] };
   mode: string | null;
   stage: string | null;
   ctx: Record<string, unknown>;
@@ -162,13 +162,13 @@ export default function SportsApp() {
         fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: t, mode: modo, stage: etapa, ctx, historial: mensajes.slice(-10).map((m) => ({ role: m.role, text: m.text })) }),
+          body: JSON.stringify({ text: t, mode: modo, stage: etapa, ctx, tema, historial: mensajes.slice(-10).map((m) => ({ role: m.role, text: m.text })) }),
         }),
         new Promise((r) => setTimeout(r, 600)),
       ]);
       if (!res.ok) throw new Error("respuesta no válida");
       const r = (await res.json()) as Respuesta;
-      const completo: Mensaje[] = [...conPregunta, { role: "bot", text: r.msg.text, links: r.msg.links, img: r.msg.img }];
+      const completo: Mensaje[] = [...conPregunta, { role: "bot", text: r.msg.text, links: r.msg.links, img: r.msg.img, galeria: r.msg.galeria }];
       setMensajes(completo);
       setModo(r.mode);
       setEtapa(r.stage);
@@ -434,6 +434,21 @@ export default function SportsApp() {
                             </a>
                           </figcaption>
                         </figure>
+                      )}
+                      {m.galeria && m.galeria.length > 0 && (
+                        <div className={s.galeria}>
+                          {m.galeria.map((f) => (
+                            <figure key={f.src} className={s.comida}>
+                              <Image className={s.comidaImg} src={f.src} alt={f.alt} width={480} height={360} sizes="(max-width: 480px) 40vw, 180px" />
+                              <figcaption className={s.comidaCap}>
+                                <b>{f.alt}</b>
+                                <a href={f.fuente} target="_blank" rel="noopener noreferrer">
+                                  {f.credito}
+                                </a>
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
                       )}
                       {m.links && m.links.length > 0 && (
                         <div className={s.links}>

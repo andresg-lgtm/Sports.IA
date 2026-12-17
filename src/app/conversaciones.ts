@@ -9,7 +9,7 @@ import { supabaseServidor } from "@/lib/supabase";
 export type ResumenChat = { id: string; titulo: string; actualizado: string };
 type Enlace = { label: string; url: string };
 type Foto = { src: string; alt: string; credito: string; fuente: string };
-export type MensajeGuardado = { role: "user" | "bot"; text: string; links?: Enlace[]; img?: Foto | null };
+export type MensajeGuardado = { role: "user" | "bot"; text: string; links?: Enlace[]; img?: Foto | null; galeria?: Foto[] };
 
 const ES_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_MENSAJES = 80;
@@ -42,7 +42,17 @@ function limpiarMensajes(v: unknown): MensajeGuardado[] {
     const f = o.img as Record<string, unknown> | null | undefined;
     const src = texto(f?.src, 200);
     const img = f && src.startsWith("/calzado/") ? { src, alt: texto(f.alt, 200), credito: texto(f.credito, 200), fuente: texto(f.fuente, 500) } : null;
-    return [{ role: o.role, text, links, img }];
+    // Galería de nutrición: solo fotos guardadas en /nutricion/.
+    const galeria = Array.isArray(o.galeria)
+      ? o.galeria.slice(0, 4).flatMap((g) => {
+          const e = g as Record<string, unknown>;
+          const gsrc = texto(e?.src, 200);
+          return gsrc.startsWith("/nutricion/") && !gsrc.includes("..")
+            ? [{ src: gsrc, alt: texto(e.alt, 200), credito: texto(e.credito, 200), fuente: texto(e.fuente, 500) }]
+            : [];
+        })
+      : [];
+    return [{ role: o.role, text, links, img, ...(galeria.length ? { galeria } : {}) }];
   });
 }
 
