@@ -42,12 +42,12 @@ function limpiarMensajes(v: unknown): MensajeGuardado[] {
     const f = o.img as Record<string, unknown> | null | undefined;
     const src = texto(f?.src, 200);
     const img = f && src.startsWith("/calzado/") ? { src, alt: texto(f.alt, 200), credito: texto(f.credito, 200), fuente: texto(f.fuente, 500) } : null;
-    // Galería de nutrición: solo fotos guardadas en /nutricion/.
+    // Galería de nutrición o calzado: solo fotos guardadas en la app.
     const galeria = Array.isArray(o.galeria)
       ? o.galeria.slice(0, 4).flatMap((g) => {
           const e = g as Record<string, unknown>;
           const gsrc = texto(e?.src, 200);
-          return gsrc.startsWith("/nutricion/") && !gsrc.includes("..")
+          return (gsrc.startsWith("/nutricion/") || gsrc.startsWith("/calzado/")) && !gsrc.includes("..")
             ? [{ src: gsrc, alt: texto(e.alt, 200), credito: texto(e.credito, 200), fuente: texto(e.fuente, 500) }]
             : [];
         })

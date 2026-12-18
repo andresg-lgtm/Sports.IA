@@ -70,15 +70,34 @@ const SHOE_MODELS = {
     [['ASICS', 'Gel-Nimbus', 'Máxima amortiguación para el arco alto.'], ['Hoka', 'Clifton', 'Suela blanda que protege del impacto.'], ['Adidas', 'Ultraboost', 'Espuma suave y cómoda.']]
   ]
 };
-// Fotos con licencia libre (Wikimedia Commons). Son de referencia: muestran el tipo de calzado, no siempre el modelo exacto.
-const SHOE_PHOTOS = {
-  futbol: ['futbol.jpg', 'Guayos de fútbol Adidas Predator', 'Andy Hay', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Football_boots_(3293104040).jpg'],
-  atletismo: ['atletismo.jpg', 'Zapatilla de correr Adidas Adizero Boston', 'SUNSmania41', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Adidas_Adizero_Boston_12_Taipei_Marathon_Collaboration_Edition.jpeg'],
-  basket: ['baloncesto.jpg', 'Tenis de baloncesto Adidas', 'Peachyeung316', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:A_Pair_of_White_Adidas_Basketball_Shoe_Size_46.jpg'],
+// Fotos con licencia libre (Wikimedia Commons), guardadas en public/calzado/. Son de referencia:
+// muestran el tipo de calzado, no siempre el modelo exacto. [archivo, nombre, autor, licencia, enlace]
+const F = {
+  tacos: ['futbol.jpg', 'Tacos · cancha natural', 'Andy Hay', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Football_boots_(3293104040).jpg'],
+  multitaco: ['multitaco.jpg', 'Multitaco · cancha sintética', 'Flickr 81571077@N00', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Football_Shoes_(2520854876).jpg'],
+  plantilla: ['plantilla.jpg', 'Plantilla con soporte de arco', 'Cogitato', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Footbalance_Insole.jpg'],
+  correr: ['correr.jpg', 'Zapatilla de entrenamiento', 'JSFarman', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Brooks_Adrenaline_GTS_18.jpg'],
+  competencia: ['atletismo.jpg', 'Zapatilla ligera de competencia', 'SUNSmania41', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Adidas_Adizero_Boston_12_Taipei_Marathon_Collaboration_Edition.jpeg'],
+  clavos: ['clavos.jpg', 'Clavos de pista', 'Santeri Viinamäki', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Nike_track_spikes.jpg'],
+  alta: ['basket-alta.jpg', 'Caña alta · más soporte de tobillo', 'Dwbrodsky', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Under_Armour_Black_Ice.jpg'],
+  baja: ['basket-baja.jpg', 'Caña baja · más rapidez', 'Tdorante10', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Stanton_Street_Courts_td_(2019-02-26)_34_-_Nike_Kobe_A.D._2017.jpg'],
   voley: ['voleibol.jpg', 'Tenis de voleibol', 'israelavila', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:AcTiger_(5087991267).jpg'],
-  tenis: ['tenis.jpg', 'Tenis para cancha ASICS Gel Court', 'Warinhari', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Asics_Gel_Court_Bella_Femme.jpg'],
-  ciclismo: ['ciclismo.jpg', 'Zapatillas de ciclismo Specialized', 'Ludwik o', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Buty_specialized.jpg'],
-  _: ['entreno.jpg', 'Zapatilla de entrenamiento', 'IceCreamForEveryone', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Altra_trail_running_shoe,_Lone_Peak,_side_view.jpg']
+  dura: ['tenis.jpg', 'Zapatilla para cancha dura', 'Warinhari', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Asics_Gel_Court_Bella_Femme.jpg'],
+  ruta: ['ciclismo.jpg', 'Zapatilla de ruta', 'Ludwik o', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Buty_specialized.jpg'],
+  mtb: ['ciclismo-mtb.jpg', 'Zapatilla de montaña', 'Bigstones', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Mtb_shoes_for_clipless_pedals.jpg'],
+  calas: ['calas.jpg', 'Calas · vista de la suela', 'Bastian Fuhrmann', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bild_eines_Cleats.jpg'],
+  entreno: ['entreno.jpg', 'Zapatilla de entrenamiento', 'IceCreamForEveryone', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Altra_trail_running_shoe,_Lone_Peak,_side_view.jpg'],
+  paraCorrer: ['correr.jpg', 'Zapatilla para correr', 'JSFarman', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Brooks_Adrenaline_GTS_18.jpg']
+};
+// Galería de tipos de calzado por deporte (hasta 4 fotos).
+const SHOE_GALLERY = {
+  futbol: [F.tacos, F.multitaco, F.plantilla],
+  atletismo: [F.correr, F.competencia, F.clavos, F.plantilla],
+  basket: [F.alta, F.baja, F.plantilla],
+  voley: [F.voley, F.plantilla],
+  tenis: [F.dura, F.plantilla],
+  ciclismo: [F.ruta, F.mtb, F.calas],
+  _: [F.entreno, F.paraCorrer, F.plantilla]
 };
 const POS_TIP = {
   Delantero: 'Como delantero, prioriza ligereza y tracción para arrancar: F50 o Mercurial son las más rápidas.', Volante: 'Como volante, busca control de balón y comodidad para 90 minutos: Puma Future o Predator.', Defensa: 'Como defensa, prioriza estabilidad y protección en los choques: Predator o Tiempo.', Portero: 'Como portero, busca estabilidad y buen agarre lateral: Predator te da control en saques y despejes.',
@@ -88,7 +107,7 @@ const POS_TIP = {
 };
 const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f ? f[0] : null; };
 
-    return { norm, has, SPORTS, POSITIONS, SHOE_MODELS, SHOE_PHOTOS, POS_TIP, findIn };
+    return { norm, has, SPORTS, POSITIONS, SHOE_MODELS, SHOE_GALLERY, POS_TIP, findIn };
   }
 
   who(c) { return (c.pos ? c.pos.toLowerCase() + ' de ' : '') + (c.spKey ? c.sportLabel.toLowerCase() : (c.sportLabel || 'tu deporte')); }
@@ -116,9 +135,9 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
       if (SITES[m[0]]) links.push({ label: m[0] + ' ' + m[1], url: SITES[m[0]](encodeURIComponent(m[1])) });
       else links.push({ label: 'Precios ' + (m[0] === 'Chanclas' ? 'chanclas' : m[1]), url: 'https://www.google.com/search?tbm=shop&q=' + q });
     });
-    const PH = this.K.SHOE_PHOTOS[c.spKey] || this.K.SHOE_PHOTOS._;
-    const img = { src: '/calzado/' + PH[0], alt: PH[1], credito: PH[2] + ' · ' + PH[3], fuente: PH[4] };
-    return { text, links, img };
+    const fotos = this.K.SHOE_GALLERY[c.spKey] || this.K.SHOE_GALLERY._;
+    const galeria = fotos.slice(0, 4).map((f) => ({ src: '/calzado/' + f[0], alt: f[1], credito: f[2] + ' · ' + f[3], fuente: f[4] }));
+    return { text, links, galeria };
   }
 
   noCal() { return 'La dejé guardada aquí en el chat, pero todavía no tienes Google Calendar conectado. Toca tu inicial, arriba a la derecha, conéctalo y te la agendo.'; }
@@ -133,7 +152,7 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
   calzado(stage, raw, c) {
     const { norm, has } = this.K;
     const t = norm(raw);
-    const listo = () => { const r = this.shoes(c); return { text: r.text, links: r.links, img: r.img, mode: null, stage: null }; };
+    const listo = () => { const r = this.shoes(c); return { text: r.text, links: r.links, galeria: r.galeria, mode: null, stage: null }; };
     if (has(t, ['no se', 'no sé', 'como se', 'como saber', 'como lo se', 'huella', 'prueba'])) {
       return { text: PRUEBA_PIE + '\n\n¿Cuál te salió?', mode: 'shoe', stage: c.sportLabel ? 'foot' : 'sport', chips: ['Plano', 'Neutro', 'Cavo'] };
     }
@@ -170,14 +189,14 @@ const findIn = (t, list) => { const f = list.find((x) => has(t, x[1])); return f
       r = { text: PRUEBA_PIE + '\n\nCuando sepas tu tipo de pie, pregúntame qué calzado te sirve para tu deporte y te muestro modelos con foto.', mode: null, stage: null, chips: ['¿Qué guayos me sirven?'] };
     }
     if (!r) r = { libre: true, text: OCUPADO, mode: null, stage: null };
-    return { msg: { role: 'bot', text: r.text, links: r.links || [], img: r.img || null }, mode: r.mode ?? null, stage: r.stage ?? null, ctx: c, chips: r.chips || [], libre: r.libre === true };
+    return { msg: { role: 'bot', text: r.text, links: r.links || [], img: r.img || null, ...(r.galeria ? { galeria: r.galeria } : {}) }, mode: r.mode ?? null, stage: r.stage ?? null, ctx: c, chips: r.chips || [], libre: r.libre === true };
   }
 }
 
 /**
  * Responde un mensaje del deportista.
  * @param {{ text: string, mode: string | null, stage: string | null, ctx: Record<string, unknown> }} input
- * @returns {{ msg: { role: 'bot', text: string, links: { label: string, url: string }[], img: { src: string, alt: string, credito: string, fuente: string } | null }, mode: string | null, stage: string | null, ctx: Record<string, unknown>, chips: string[], libre: boolean }}
+ * @returns {{ msg: { role: 'bot', text: string, links: { label: string, url: string }[], img: { src: string, alt: string, credito: string, fuente: string } | null, galeria?: { src: string, alt: string, credito: string, fuente: string }[] }, mode: string | null, stage: string | null, ctx: Record<string, unknown>, chips: string[], libre: boolean }}
  */
 export function reply(input) {
   const brain = new Brain({ mode: input.mode, stage: input.stage, ctx: input.ctx || {} });
